@@ -1,12 +1,10 @@
 /* ==========================================================================
-   6. PETITION.JS — Petição Pública Online "Crescer exige responsabilidade!"
-      • 100% Auditável, Transparente e Real (Zero Perda de Assinaturas)
-      • Validação Matemática Oficial de CPF (Módulo-11 da Receita Federal)
-      • Hashing Criptográfico SHA-256 (Web Crypto API) & Mascaramento LGPD
-      • Contador Global em Nuvem + Base de Subscritores Fundadores de São Roque
-      • Exibição Completa de Assinaturas, Numeração Sequencial #1 a #N e Busca
-      • Suporte Multi-Assinatura no Mesmo Aparelho (Familiares / Vizinhos)
-      • Visualizador In-App, Impressão PDF e Download Direto (.HTML e .CSV)
+   6. PETITION.JS — Manifesto Cidadão "Crescer exige responsabilidade!"
+      • Versão 2 — Publicada em 01/12/2026 (PLCs nº 3/2026-E e nº 4/2026-E)
+      • Preservação integral das adesões anteriores como "adesão anterior à revisão (v1)"
+      • Contador da Versão 2 começa em ZERO (0) com registro de data e versão exata
+      • Conferência de dígitos de CPF (Módulo-11), Hash SHA-256 e conformidade LGPD
+      • Cópia pública / impressão com Nota de Esclarecimento e sem dados pessoais identificáveis
    ========================================================================== */
 
 window.AppPetition = {
@@ -15,15 +13,31 @@ window.AppPetition = {
     remoteGlobalCount: 0,
     lastReceipt: null,
     currentFilter: '',
+    activeSigTab: 'v2',
 
-    // 50 Subscrições Fundadoras Comunitárias Auditáveis dos Bairros de São Roque
-    foundingSignatures: [],
+    getManifestMeta: function () {
+        const cfg = (window.AppConfig && window.AppConfig.PETITION) || {};
+        return {
+            version: cfg.VERSION || 'v2',
+            versionDate: cfg.VERSION_DATE || '2026-12-01',
+            versionDateBr: cfg.VERSION_DATE_BR || '01/12/2026',
+            versionLabel: cfg.VERSION_LABEL || 'Versão 2 (01/12/2026)',
+            storageKey: cfg.STORAGE_KEY || 'srq_plano_diretor_peticao_v2_20261201'
+        };
+    },
+
+    // Identifica se um registro pertence explicitamente à Versão 2 (publicada em 01/12/2026)
+    isV2Signature: function (sig) {
+        if (!sig) return false;
+        if (sig.version === 'v2' || sig.manifestVersion === 'v2') return true;
+        if (sig.protocol && String(sig.protocol).toUpperCase().includes('-V2-')) return true;
+        return false;
+    },
 
     init: function () {
         this.loadFromStorage();
         this.updateAllCounters(false);
         this.bindEvents();
-        this.syncGlobalCountFromCloud();
         this.syncWithRemoteWebhook();
         this.setupRealTimeSync();
         this.setupLiveActivityTicker();
@@ -31,149 +45,133 @@ window.AppPetition = {
 
     loadFromStorage: function () {
         try {
-            const currentKey = (window.AppConfig && window.AppConfig.PETITION && window.AppConfig.PETITION.STORAGE_KEY) || 'srq_plano_diretor_peticao_real_v2';
+            const meta = this.getManifestMeta();
             let loadedSigs = [];
-            let loadedCount = 0;
 
-            // 1. Tenta carregar da chave atual
-            const rawCurrent = localStorage.getItem(currentKey);
+            const rawCurrent = localStorage.getItem(meta.storageKey);
             if (rawCurrent) {
                 try {
                     const parsed = JSON.parse(rawCurrent);
                     if (Array.isArray(parsed.signatures)) {
-                        loadedSigs = parsed.signatures;
+                        loadedSigs = parsed.signatures.filter(s => s && this.isV2Signature(s));
                     }
                     if (Array.isArray(parsed.remoteSignatures) && parsed.remoteSignatures.length > 0) {
                         this.remoteSignatures = parsed.remoteSignatures;
                     }
-                    if (typeof parsed.remoteGlobalCount === 'number') {
-                        loadedCount = parsed.remoteGlobalCount;
-                    }
                 } catch (eCurrent) { }
             }
 
-            // 2. Limpa com total segurança chaves legadas antigas para evitar ressurreição de dados de demonstração
+            // Limpa chaves legadas de demonstração se existirem
             const legacyKeys = ['srq_plano_diretor_peticao_v1', 'srq_plano_diretor_peticao'];
             legacyKeys.forEach(lk => {
                 try { localStorage.removeItem(lk); } catch (e) { }
             });
 
-            // 3. Purga dados sintéticos de exemplo antigos do localStorage para manter apenas dados 100% REAIS
-            const mockProtos = ['SRQ-2026-2874AC1D', 'SRQ-2026-BEC35AFD', 'SRQ-2026-047227EA', 'SRQ-2026-4796316C', 'SRQ-2026-9671D6EB'];
-            const mockNames = ['Carlos Eduardo M. de Oliveira', 'Mariana Ribeiro dos Santos', 'Roberto Villaça Silveira', 'Helena Aparecida Domingues', 'Dr. Fernando Henrique Pascal', 'Marcelo Augusto F. de Camargo'];
-            loadedSigs = loadedSigs.filter(s => {
-                if (!s) return false;
-                if (s.isFounding) return false;
-                if (mockProtos.includes(s.protocol)) return false;
-                if (mockNames.includes(s.name)) return false;
-                return true;
-            });
-
-            // 4. Numeração sequencial transparente
-            loadedSigs.forEach((sig, idx) => {
-                sig.number = sig.number || (idx + 1);
-            });
-
             this.signatures = loadedSigs;
-            this.remoteGlobalCount = Math.max(loadedCount, this.remoteSignatures.length, this.signatures.length);
-
-            // Garante persistência unificada de todo o caderno
+            this.remoteGlobalCount = this.getV2Signatures().length;
             this.saveToStorage();
         } catch (e) {
             this.signatures = [];
-            this.remoteGlobalCount = (this.remoteSignatures || []).length;
+            this.remoteGlobalCount = 0;
         }
     },
 
     saveToStorage: function () {
         try {
-            const currentKey = (window.AppConfig && window.AppConfig.PETITION && window.AppConfig.PETITION.STORAGE_KEY) || 'srq_plano_diretor_peticao_real_v2';
-            localStorage.setItem(currentKey, JSON.stringify({
+            const meta = this.getManifestMeta();
+            localStorage.setItem(meta.storageKey, JSON.stringify({
+                version: meta.version,
+                versionDate: meta.versionDate,
                 signatures: this.signatures,
                 remoteSignatures: this.remoteSignatures,
-                remoteGlobalCount: this.remoteGlobalCount,
+                v2Count: this.getV2Signatures().length,
+                v1Count: this.getV1Signatures().length,
                 updatedAt: new Date().toISOString()
             }));
         } catch (e) { }
     },
 
-    // Unifica e soma todas as assinaturas (Planilha do Google Sheets como Fonte Primária Oficial)
+    // Retorna todas as assinaturas (v1 + v2) com marcação clara de versão
     getAllAuditSignatures: function () {
         const combined = [];
         const seenKeys = new Set();
 
-        // 1. Se temos assinaturas da Planilha do Google Sheets (fonte oficial), usa-as diretamente com a numeração canônica da planilha!
+        const makeKey = (s) => {
+            const ver = this.isV2Signature(s) ? 'v2' : 'v1';
+            if (s.protocol) return `${ver}::${String(s.protocol).toUpperCase()}`;
+            if (s.fullHash) return `${ver}::${s.fullHash}`;
+            if (s.hash) return `${ver}::${s.hash}`;
+            if (s.name && s.cpfMasked) return `${ver}::${s.name.trim().toLowerCase()}_${s.cpfMasked}`;
+            return null;
+        };
+
         if (Array.isArray(this.remoteSignatures) && this.remoteSignatures.length > 0) {
             this.remoteSignatures.forEach((s, idx) => {
+                if (!s) return;
+                const isV2 = this.isV2Signature(s);
                 const num = typeof s.number === 'number' && s.number > 0 ? s.number : (idx + 1);
-                combined.push({
+                const normalized = {
                     ...s,
-                    number: num
-                });
-                const key = s.fullHash || s.hash || s.protocol || (s.name && s.cpfMasked ? (s.name.trim().toLowerCase() + '_' + s.cpfMasked) : null);
-                if (key) seenKeys.add(key);
-            });
-
-            // 2. Adiciona assinaturas locais recém-feitas no aparelho que ainda estejam em trânsito para a planilha
-            if (Array.isArray(this.signatures) && this.signatures.length > 0) {
-                this.signatures.forEach(localSig => {
-                    const key = localSig.fullHash || localSig.hash || localSig.protocol || (localSig.name && localSig.cpfMasked ? (localSig.name.trim().toLowerCase() + '_' + localSig.cpfMasked) : null);
-                    if (key && !seenKeys.has(key)) {
-                        seenKeys.add(key);
-                        combined.push({
-                            ...localSig,
-                            number: combined.length + 1
-                        });
-                    }
-                });
-            }
-
-            // Retorna em ordem decrescente (#54, #53, ... #1) para que as mais recentes apareçam no topo dos feeds e cartões
-            return [...combined].sort((a, b) => (b.number || 0) - (a.number || 0));
-        }
-
-        // 3. Fallback apenas se a planilha ainda não respondeu: usa assinaturas locais
-        if (Array.isArray(this.signatures) && this.signatures.length > 0) {
-            this.signatures.forEach((s, idx) => {
-                combined.push({
-                    ...s,
-                    number: s.number || (idx + 1)
-                });
-            });
-            return [...combined].sort((a, b) => (b.number || 0) - (a.number || 0));
-        }
-
-        return [];
-    },
-
-    // Retorna a contagem total somada (sempre maior ou igual ao número real de subscritores do caderno)
-    getTotalCount: function () {
-        const auditCount = this.getAllAuditSignatures().length;
-        return Math.max(this.remoteGlobalCount, auditCount);
-    },
-
-    // Sincroniza com o Contador Global Cloud em Tempo Real (Abacus API)
-    syncGlobalCountFromCloud: function () {
-        const getUrl = window.AppConfig && window.AppConfig.PETITION && window.AppConfig.PETITION.ABACUS_GET_URL;
-        if (!getUrl) return;
-        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timeoutId = controller ? setTimeout(() => controller.abort(), 4000) : null;
-        fetch(getUrl, { cache: 'no-store', signal: controller ? controller.signal : undefined })
-            .then(r => r.json())
-            .then(data => {
-                if (timeoutId) clearTimeout(timeoutId);
-                if (data && typeof data.value === 'number' && data.value >= 0) {
-                    this.remoteGlobalCount = Math.max(data.value, this.getAllAuditSignatures().length);
-                    this.saveToStorage();
-                    this.updateAllCounters(false);
+                    number: num,
+                    version: isV2 ? 'v2' : 'v1',
+                    versionLabel: isV2 ? (s.versionLabel || 'Versão 2 (01/12/2026)') : 'Adesão anterior à revisão (v1)'
+                };
+                const key = makeKey(normalized);
+                if (!key || !seenKeys.has(key)) {
+                    if (key) seenKeys.add(key);
+                    combined.push(normalized);
                 }
-            })
-            .catch(() => {
-                if (timeoutId) clearTimeout(timeoutId);
             });
+        }
+
+        // Adiciona adesões v2 locais recém-registradas neste aparelho que ainda estejam sincronizando
+        if (Array.isArray(this.signatures) && this.signatures.length > 0) {
+            this.signatures.forEach((localSig) => {
+                if (!localSig || !this.isV2Signature(localSig)) return;
+                const key = makeKey(localSig);
+                if (!key || !seenKeys.has(key)) {
+                    if (key) seenKeys.add(key);
+                    combined.push({
+                        ...localSig,
+                        version: 'v2',
+                        versionLabel: localSig.versionLabel || 'Versão 2 (01/12/2026)',
+                        number: combined.length + 1
+                    });
+                }
+            });
+        }
+
+        return [...combined].sort((a, b) => (b.number || 0) - (a.number || 0));
     },
 
-    // Sincroniza assinaturas com o Webhook Serverless (se configurado)
+    // Retorna EXCLUSIVAMENTE adesões expressas à Versão 2 (publicada em 01/12/2026) — começa em ZERO!
+    getV2Signatures: function () {
+        const all = this.getAllAuditSignatures().filter(s => this.isV2Signature(s));
+        // Numera sequencialmente #1..#M na ordem cronológica dentro da Versão 2
+        const asc = [...all].sort((a, b) => new Date(a.timestamp || 0) - new Date(b.timestamp || 0));
+        asc.forEach((s, idx) => { s.v2Number = idx + 1; });
+        return asc.reverse();
+    },
+
+    // Retorna o histórico preservado de adesões anteriores à revisão (v1)
+    getV1Signatures: function () {
+        return this.getAllAuditSignatures().filter(s => !this.isV2Signature(s));
+    },
+
+    // Contador oficial da Versão 2 (começa em 0!)
+    getTotalCount: function () {
+        return this.getV2Signatures().length;
+    },
+
+    // Contador separado do histórico preservado (v1)
+    getV1Count: function () {
+        return this.getV1Signatures().length;
+    },
+
+    // Desativado para v2 (evita somar contador legado da v1)
+    syncGlobalCountFromCloud: function () { },
+
+    // Sincroniza assinaturas com o Webhook Serverless (Planilha do Google Sheets)
     syncWithRemoteWebhook: function () {
         const url = window.AppConfig && window.AppConfig.PETITION && window.AppConfig.PETITION.REMOTE_WEBHOOK_URL;
         if (!url) return Promise.resolve(null);
@@ -187,13 +185,11 @@ window.AppPetition = {
                     if (Array.isArray(data.signatures)) {
                         this.remoteSignatures = data.signatures;
                     }
-                    if (typeof data.count === 'number') {
-                        this.remoteGlobalCount = Math.max(data.count, this.getAllAuditSignatures().length);
-                    }
+                    this.remoteGlobalCount = this.getV2Signatures().length;
                     this.saveToStorage();
                     this.updateAllCounters(false);
 
-                    // Atualiza em tempo real o modal do Documento Público se estiver aberto na tela
+                    // Atualiza em tempo real o modal do Documento se estiver aberto
                     const publicDocModal = document.getElementById('publicDocModal');
                     if (publicDocModal && publicDocModal.classList.contains('visible')) {
                         const body = document.getElementById('publicDocModalBody');
@@ -201,12 +197,18 @@ window.AppPetition = {
                         if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
                     }
 
-                    // Sincronização Reversa: se houver assinaturas reais locais que não constam na planilha, envia para ela!
+                    // Sincronização Reversa: envia apenas adesões v2 locais que ainda não constam na planilha
                     if (Array.isArray(this.signatures) && this.signatures.length > 0) {
-                        const remoteKeys = new Set((this.remoteSignatures || []).map(s => s.fullHash || s.hash || s.protocol || (s.name && s.cpfMasked ? (s.name.trim().toLowerCase() + '_' + s.cpfMasked) : null)).filter(Boolean));
+                        const remoteV2Protos = new Set(
+                            (this.remoteSignatures || [])
+                                .filter(s => this.isV2Signature(s))
+                                .map(s => (s.protocol || '').toUpperCase())
+                                .filter(Boolean)
+                        );
                         this.signatures.forEach(localSig => {
-                            const key = localSig.fullHash || localSig.hash || localSig.protocol || (localSig.name && localSig.cpfMasked ? (localSig.name.trim().toLowerCase() + '_' + localSig.cpfMasked) : null);
-                            if (key && !remoteKeys.has(key)) {
+                            if (!this.isV2Signature(localSig)) return;
+                            const p = (localSig.protocol || '').toUpperCase();
+                            if (p && !remoteV2Protos.has(p)) {
                                 this.pushToRemoteWebhook(localSig);
                             }
                         });
@@ -221,20 +223,7 @@ window.AppPetition = {
             });
     },
 
-    incrementGlobalCloudCounter: function () {
-        const hitUrl = window.AppConfig && window.AppConfig.PETITION && window.AppConfig.PETITION.ABACUS_HIT_URL;
-        if (!hitUrl) return;
-        fetch(hitUrl, { cache: 'no-store' })
-            .then(r => r.json())
-            .then(data => {
-                if (data && typeof data.value === 'number' && data.value >= 0) {
-                    this.remoteGlobalCount = Math.max(data.value, this.getAllAuditSignatures().length);
-                    this.saveToStorage();
-                    this.updateAllCounters(true);
-                }
-            })
-            .catch(() => { });
-    },
+    incrementGlobalCloudCounter: function () { },
 
     // Algoritmo Oficial Módulo-11 da Receita Federal para Validação de CPF
     validateCPF: function (rawCpf) {
@@ -317,9 +306,10 @@ window.AppPetition = {
     },
 
     updateAllCounters: function (animate) {
-        const count = this.getTotalCount();
+        const count = this.getTotalCount(); // Versão 2 (começa em 0!)
+        const v1Count = this.getV1Count();  // Histórico anterior à revisão preservado
         const goal = this.getCurrentGoal(count);
-        const pct = Math.min(100, Math.max(count > 0 ? 3 : 0, Math.round((count / goal) * 100)));
+        const pct = count > 0 ? Math.min(100, Math.max(3, Math.round((count / goal) * 100))) : 0;
 
         document.querySelectorAll('[data-petition-count]').forEach(el => {
             el.textContent = `${count.toLocaleString('pt-BR')}`;
@@ -331,12 +321,16 @@ window.AppPetition = {
             }
         });
 
+        document.querySelectorAll('[data-v1-count]').forEach(el => {
+            el.textContent = `${v1Count.toLocaleString('pt-BR')}`;
+        });
+
         const bigNum = document.getElementById('petitionBigCount');
         if (bigNum) bigNum.textContent = count.toLocaleString('pt-BR');
 
         const goalLabel = document.getElementById('petitionGoalText');
         if (goalLabel) {
-            goalLabel.textContent = `Meta de Mobilização: ${goal.toLocaleString('pt-BR')} assinaturas`;
+            goalLabel.textContent = `Meta Versão 2: ${goal.toLocaleString('pt-BR')} adesões`;
         }
 
         const fill = document.getElementById('petitionProgressFill');
@@ -344,7 +338,7 @@ window.AppPetition = {
 
         this.renderRecentSignaturesList(this.currentFilter);
 
-        // Atualização em Tempo Real: se o Documento Público estiver aberto na tela, atualiza a Tabela Sinóptica e os Cartões preservando a rolagem
+        // Atualização em Tempo Real: se o Documento estiver aberto na tela, atualiza preservando a rolagem
         const publicDocModal = document.getElementById('publicDocModal');
         if (publicDocModal && publicDocModal.classList.contains('visible')) {
             const body = document.getElementById('publicDocModalBody');
@@ -361,7 +355,14 @@ window.AppPetition = {
         const container = document.getElementById('recentSignaturesList');
         if (!container) return;
 
-        let list = this.getAllAuditSignatures();
+        const tab = this.activeSigTab || 'v2';
+        let list = tab === 'v1' ? this.getV1Signatures() : this.getV2Signatures();
+
+        const tabV2 = document.getElementById('tabSigV2');
+        const tabV1 = document.getElementById('tabSigV1');
+        if (tabV2) tabV2.classList.toggle('active', tab === 'v2');
+        if (tabV1) tabV1.classList.toggle('active', tab === 'v1');
+
         const countHint = document.getElementById('signaturesCountHint');
         const contentWrapper = document.getElementById('signaturesCollapsibleContent');
         const isHidden = contentWrapper ? contentWrapper.style.display === 'none' : container.style.display === 'none';
@@ -386,45 +387,51 @@ window.AppPetition = {
         }
 
         if (list.length === 0) {
+            const emptyMsg = this.currentFilter
+                ? `Nenhuma adesão encontrada para "<strong>${this.escapeHtml(this.currentFilter)}</strong>".`
+                : (tab === 'v2'
+                    ? 'Ainda não há adesões registradas à <strong>Versão 2 (publicada em 01/12/2026)</strong>. As adesões anteriores à revisão estão preservadas na aba <strong>Histórico v1</strong>.'
+                    : 'Nenhum registro anterior à revisão encontrado.');
             container.innerHTML = `
-                <div style="font-size: 12px; color: #94a3b8; padding: 14px 8px; text-align: center; line-height: 1.5;">
-                    ${this.currentFilter ? `Nenhuma assinatura encontrada para "<strong>${this.escapeHtml(this.currentFilter)}</strong>".` : 'Caderno de assinaturas auditáveis pronto.'}
+                <div style="font-size: 12px; color: #94a3b8; padding: 14px 10px; text-align: center; line-height: 1.55;">
+                    ${emptyMsg}
                 </div>
             `;
             return;
         }
 
         container.innerHTML = list.map((sig) => {
-            const num = sig.number;
+            const isV2 = this.isV2Signature(sig);
+            const num = isV2 ? (sig.v2Number || sig.number) : sig.number;
             const isRecent = this.lastReceipt && (
-                (this.lastReceipt.hash && sig.hash && this.lastReceipt.hash === sig.hash) ||
-                (this.lastReceipt.fullHash && sig.fullHash && this.lastReceipt.fullHash === sig.fullHash) ||
                 (this.lastReceipt.protocol && sig.protocol && this.lastReceipt.protocol === sig.protocol)
             );
             const maskedName = this.maskName(sig.name || 'Cidadão');
             const commentHtml = sig.comment && sig.comment.trim().length > 0
-                ? `<div style="font-size: 12.5px; color: #f8fafc; font-style: italic; margin-top: 5px; padding: 6px 10px; background: rgba(15, 23, 42, 0.75); border-left: 3.5px solid #34d399; border-radius: 0 6px 6px 0; line-height: 1.45;">💬 <strong>Relato de Impacto:</strong> "${this.escapeHtml(sig.comment.trim())}"</div>`
+                ? `<div style="font-size: 12.5px; color: #f8fafc; font-style: italic; margin-top: 5px; padding: 6px 10px; background: rgba(15, 23, 42, 0.75); border-left: 3.5px solid #34d399; border-radius: 0 6px 6px 0; line-height: 1.45;">💬 <strong>Relato:</strong> "${this.escapeHtml(sig.comment.trim())}"</div>`
                 : '';
             const recentBadge = isRecent
-                ? `<span style="background: rgba(52, 211, 153, 0.2); color: #34d399; font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 4px; border: 1px solid rgba(52, 211, 153, 0.4); margin-left: 5px;">Sua Assinatura</span>`
+                ? `<span style="background: rgba(52, 211, 153, 0.2); color: #34d399; font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 4px; border: 1px solid rgba(52, 211, 153, 0.4); margin-left: 5px;">Sua Adesão</span>`
                 : '';
-
-            const protoDisplay = sig.protocol || (sig.fullHash ? ('SRQ-2026-' + sig.fullHash.slice(0, 8).toUpperCase()) : (sig.hash ? ('SRQ-2026-' + sig.hash.slice(0, 8).toUpperCase()) : 'SRQ-2026-OFICIAL'));
+            const versionBadge = isV2
+                ? `<span class="sig-version-badge v2">Versão 2 • 01/12/2026</span>`
+                : `<span class="sig-version-badge v1">Adesão anterior à revisão</span>`;
+            const dateLabel = sig.timestamp ? new Date(sig.timestamp).toLocaleString('pt-BR') : 'Data não registrada';
 
             return `
                 <div class="signature-item-row${isRecent ? ' recent-highlight' : ''}">
                     <div style="flex: 1; min-width: 200px;">
                         <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-                            <span style="color: #34d399; font-weight: 800; font-size: 11px;">#${num}</span>
+                            <span style="color: ${isV2 ? '#34d399' : '#fbbf24'}; font-weight: 800; font-size: 11px;">#${num}</span>
                             <span class="sig-name">${this.escapeHtml(maskedName)}</span>
+                            ${versionBadge}
                             ${recentBadge}
                             <span style="color: #94a3b8; font-size: 11px;"> • ${this.escapeHtml(sig.bairro || 'São Roque')} (${this.escapeHtml(sig.vinculo || 'Morador')})</span>
                         </div>
                         ${commentHtml}
                     </div>
                     <div class="sig-meta" style="text-align: right; flex-shrink: 0;">
-                        <div style="color: #cbd5e1;">${sig.cpfMasked || '***.***.***-**'}</div>
-                        <div style="color: #64748b; font-size: 10px;">${protoDisplay}</div>
+                        <div style="color: #94a3b8; font-size: 10px;">${dateLabel}</div>
                     </div>
                 </div>
             `;
@@ -563,34 +570,40 @@ window.AppPetition = {
         }
 
         if (!lgpd) {
-            this.showError('Marque a confirmação LGPD para autorizar a inclusão da assinatura criptografada no documento público.');
+            this.showError('Marque a confirmação de ciência da Versão 2 e LGPD para registrar sua adesão.');
             return;
         }
 
+        const meta = this.getManifestMeta();
         const cleanCpf = rawCpf.replace(/\D/g, '');
         const fullHash = await this.computeSHA256(cleanCpf);
         const shortHash = fullHash.slice(0, 16);
 
-        // Verifica deduplicação em todo o conjunto auditável
-        const allAudit = this.getAllAuditSignatures();
-        const alreadySigned = allAudit.find(s =>
+        // Verifica deduplicação SOMENTE entre adesões à Versão 2 (quem já assinou a v1 pode decidir livremente apoiar a v2!)
+        const v2List = this.getV2Signatures();
+        const alreadySignedV2 = v2List.find(s =>
             (s.fullHash && s.fullHash === fullHash) ||
             (s.hash && s.hash === shortHash)
         );
 
-        if (alreadySigned) {
-            this.lastReceipt = alreadySigned;
-            this.showSuccessReceipt(alreadySigned, true);
+        if (alreadySignedV2) {
+            this.lastReceipt = alreadySignedV2;
+            this.activeSigTab = 'v2';
+            this.showSuccessReceipt(alreadySignedV2, true);
             this.expandSignaturesBox();
             return;
         }
 
         const nowIso = new Date().toISOString();
-        const protocolCode = `SRQ-2026-${shortHash.slice(0, 8).toUpperCase()}`;
-        const nextNumber = allAudit.length + 1;
+        const protocolCode = `SRQ-2026-V2-${shortHash.slice(0, 8).toUpperCase()}`;
+        const nextV2Number = v2List.length + 1;
 
         const record = {
-            number: nextNumber,
+            number: nextV2Number,
+            v2Number: nextV2Number,
+            version: meta.version,
+            versionDate: meta.versionDate,
+            versionLabel: meta.versionLabel,
             protocol: protocolCode,
             name: name,
             bairro: bairro,
@@ -603,16 +616,16 @@ window.AppPetition = {
         };
 
         this.signatures.push(record);
-        this.remoteGlobalCount = Math.max(this.remoteGlobalCount + 1, allAudit.length + 1);
+        this.remoteGlobalCount = this.getV2Signatures().length;
         this.lastReceipt = record;
+        this.activeSigTab = 'v2';
         this.saveToStorage();
         this.updateAllCounters(true);
         this.showSuccessReceipt(record, false);
         this.expandSignaturesBox();
         this.showLiveActivityToast(record, true);
 
-        // Incrementa contador global na nuvem (Abacus API) e envia ao Webhook Serverless se configurado
-        this.incrementGlobalCloudCounter();
+        // Envia ao Webhook Serverless (Planilha do Google Sheets) já carimbado com SRQ-2026-V2- e metadados de versão
         this.pushToRemoteWebhook(record);
     },
 
@@ -635,20 +648,22 @@ window.AppPetition = {
 
         if (titleEl) {
             titleEl.textContent = wasDuplicate
-                ? 'Este CPF já possui assinatura validada! Veja seu protocolo abaixo:'
-                : `Assinatura #${record.number || this.getTotalCount()} Validada e Somada ao Caderno!`;
+                ? 'Este CPF já possui adesão registrada à Versão 2 (01/12/2026):'
+                : `Adesão #${record.v2Number || this.getTotalCount()} à Versão 2 Registrada!`;
         }
 
         const dateFormatted = record.timestamp ? new Date(record.timestamp).toLocaleString('pt-BR') : new Date().toLocaleString('pt-BR');
-        const proto = record.protocol || (record.fullHash ? ('SRQ-2026-' + record.fullHash.slice(0, 8).toUpperCase()) : (record.hash ? ('SRQ-2026-' + record.hash.slice(0, 8).toUpperCase()) : 'SRQ-2026-OFICIAL'));
+        const proto = record.protocol || (record.fullHash ? ('SRQ-2026-V2-' + record.fullHash.slice(0, 8).toUpperCase()) : 'SRQ-2026-V2-OFICIAL');
+        const verLabel = record.versionLabel || 'Versão 2 (publicada em 01/12/2026)';
 
         if (receiptEl) {
             receiptEl.textContent =
-                `PROTOCOLO OFICIAL: ${proto}\n` +
-                `CIDADÃO SUBSCRITOR: ${record.name} (CPF: ${record.cpfMasked})\n` +
+                `VERSÃO DO TEXTO ACEITO: ${verLabel}\n` +
+                `PROTOCOLO DE REGISTRO: ${proto}\n` +
+                `SUBSCRITOR: ${record.name} (CPF: ${record.cpfMasked})\n` +
                 `BAIRRO / VÍNCULO: ${record.bairro} • ${record.vinculo}\n` +
                 `DATA E HORA: ${dateFormatted}\n` +
-                `HASH SHA-256 (LGPD): ${record.fullHash || record.hash}`;
+                `HASH SHA-256: ${record.fullHash || record.hash}`;
         }
         if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
     },
@@ -667,9 +682,10 @@ window.AppPetition = {
     },
 
     getShareText: function () {
-        const count = this.getTotalCount().toLocaleString('pt-BR');
+        const v2Count = this.getTotalCount().toLocaleString('pt-BR');
+        const v1Count = this.getV1Count().toLocaleString('pt-BR');
         const url = window.location.href.split('#')[0];
-        return `🚨 VOTAÇÃO IMINENTE NA CÂMARA DE SÃO ROQUE!\n✍️ Crescer exige responsabilidade! Já somos ${count} cidadãos assinando a Petição Pública contra o adensamento sem água/esgoto, contra a perda de 1.670 ha rurais e contra privilégios pontuais (Spot Zoning) no Plano Diretor.\n\nVeja o impacto negativo na sua rua e assine: ${url}`;
+        return `📋 PLANO DIRETOR DE SÃO ROQUE (PLCs 3 e 4/2026-E) — VERSÃO 2 (01/12/2026)\nConferimos as fontes, corrigimos quatro informações e publicamos a Nota de Esclarecimento junto ao texto revisado (preservando o histórico das ${v1Count} adesões anteriores à revisão).\n\nVersão 2 já conta com ${v2Count} adesões. Leia o que mudou, consulte o mapa e decida se deseja apoiar: ${url}`;
     },
 
     shareWhatsApp: function () {
@@ -710,188 +726,131 @@ window.AppPetition = {
         });
     },
 
-    // Constrói o HTML Completo do Documento Público Posterior (Câmara Municipal e MPSP)
+    // Constrói o HTML Completo do Manifesto Revisado (Versão 2 • 01/12/2026) com Nota de Esclarecimento
+    // Cópia pública em conformidade com a LGPD (arts. 6º e 12): omite CPFs, códigos individuais e relatos identificáveis
     buildPublicDocumentHtml: function (standalone) {
-        const allSigs = this.getAllAuditSignatures(); // Ordem decrescente (#54 até #1)
-        const tableSigs = [...allSigs].sort((a, b) => (a.number || 0) - (b.number || 0)); // Ordem sequencial (#1 a #54)
-        const count = allSigs.length;
+        const v2Sigs = this.getV2Signatures();
+        const v1Sigs = this.getV1Signatures();
+        const v2Count = v2Sigs.length;
+        const v1Count = v1Sigs.length;
         const nowStr = new Date().toLocaleString('pt-BR');
-
-        // 1. Cartões Responsivos: mais recentes primeiro no topo (#54 Alexandre Ferreira Gris, #53 Ana Paula Cairrão, ...)
-        const cardsHtml = allSigs.length > 0
-            ? allSigs.map((s) => {
-                const protoDisplay = s.protocol || (s.fullHash ? ('SRQ-2026-' + s.fullHash.slice(0, 8).toUpperCase()) : (s.hash ? ('SRQ-2026-' + s.hash.slice(0, 8).toUpperCase()) : 'SRQ-2026-OFICIAL'));
-                const dateDisplay = s.timestamp ? new Date(s.timestamp).toLocaleString('pt-BR') : new Date().toLocaleString('pt-BR');
-                const maskedName = this.maskName(s.name || 'Cidadão');
-                const commentHtml = s.comment && s.comment.trim() && s.comment.trim() !== '—'
-                    ? `<div style="font-size: 13px; color: #0f172a; background: #f0fdf4; border-left: 3.5px solid #059669; padding: 9px 13px; border-radius: 0 8px 8px 0; margin-top: 8px; font-style: italic; line-height: 1.5; border: 1px solid #dcfce7; border-left: 3.5px solid #059669;">
-                        💬 <strong>Relato do Cidadão:</strong> "${this.escapeHtml(s.comment.trim())}"
-                       </div>`
-                    : '';
-                return `
-                <div style="border: 1px solid #cbd5e1; border-left: 4px solid #10b981; border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; background: #ffffff; box-shadow: 0 1px 4px rgba(0,0,0,0.05); font-family: sans-serif;">
-                    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;">
-                        <span style="font-weight: 800; font-size: 13.5px; color: #0f172a;">
-                            <span style="color: #059669; margin-right: 5px;">#${s.number}</span>
-                            <strong>${this.escapeHtml(maskedName)}</strong>
-                            <span style="font-weight: normal; color: #475569; font-size: 12px;"> — ${this.escapeHtml(s.bairro || 'São Roque')} (${this.escapeHtml(s.vinculo || 'Morador')})</span>
-                        </span>
-                        <span style="font-family: monospace; font-size: 11px; color: #475569; background: #f1f5f9; padding: 3px 8px; border-radius: 6px; border: 1px solid #e2e8f0;">
-                            ${protoDisplay} • ${s.cpfMasked || '***.***.***-**'}
-                        </span>
-                    </div>
-                    ${commentHtml}
-                    <div style="font-size: 11px; color: #94a3b8; margin-top: 6px; text-align: right;">
-                        Validação Oficial: ${dateDisplay}
-                    </div>
-                </div>
-                `;
-            }).join('')
-            : '<div style="text-align: center; padding: 16px; color: #64748b; font-family: sans-serif;">Nenhuma assinatura registrada.</div>';
-
-        // 2. Tabela Sinóptica Auditável: estrita ordem sequencial (#1 a #54, idêntico à Planilha do Google)
-        const rowsHtml = tableSigs.length > 0
-            ? tableSigs.map((s) => {
-                const protoDisplay = s.protocol || (s.fullHash ? ('SRQ-2026-' + s.fullHash.slice(0, 8).toUpperCase()) : (s.hash ? ('SRQ-2026-' + s.hash.slice(0, 8).toUpperCase()) : 'SRQ-2026-OFICIAL'));
-                const dateDisplay = s.timestamp ? new Date(s.timestamp).toLocaleString('pt-BR') : new Date().toLocaleString('pt-BR');
-                const maskedName = this.maskName(s.name || 'Cidadão');
-                return `
-                <tr>
-                    <td style="font-weight: bold; text-align: center; border: 1px solid #cbd5e1; padding: 6px;">#${s.number}</td>
-                    <td style="border: 1px solid #cbd5e1; padding: 6px;"><strong>${this.escapeHtml(maskedName)}</strong></td>
-                    <td style="border: 1px solid #cbd5e1; padding: 6px;">${this.escapeHtml(s.bairro || 'São Roque')} (${this.escapeHtml(s.vinculo || 'Morador')})</td>
-                    <td style="font-family: monospace; border: 1px solid #cbd5e1; padding: 6px;">${s.cpfMasked || '***.***.***-**'}</td>
-                    <td style="font-family: monospace; font-size: 11px; border: 1px solid #cbd5e1; padding: 6px;">${protoDisplay}</td>
-                    <td style="border: 1px solid #cbd5e1; padding: 6px;">${this.escapeHtml(s.comment || '—')}</td>
-                    <td style="border: 1px solid #cbd5e1; padding: 6px;">${dateDisplay}</td>
-                </tr>
-            `;
-            }).join('')
-            : `<tr><td colspan="7" style="text-align:center; padding: 14px; color: #64748b; border: 1px solid #cbd5e1;">Nenhuma assinatura registrada.</td></tr>`;
 
         const innerBody = `
             <div class="public-doc-sheet" style="background: #ffffff; color: #0f172a; padding: 24px; border-radius: 12px; font-family: Georgia, 'Times New Roman', serif; line-height: 1.6;">
-                <h1 style="font-size: 19px; text-align: center; text-transform: uppercase; margin-bottom: 4px; color: #0f172a;">Instrumento Público de Petição, Impugnação Técnica e Representação Cidadã</h1>
+                <div style="background: #fffbeb; border: 2px solid #d97706; border-radius: 10px; padding: 14px 16px; margin-bottom: 20px; font-family: sans-serif; font-size: 12px; color: #451a03;">
+                    <div style="font-weight: 800; font-size: 13px; color: #92400e; text-transform: uppercase; margin-bottom: 6px;">
+                        Nota de Esclarecimento — Revisão Documental (01/12/2026)
+                    </div>
+                    <p style="margin: 0 0 8px 0;">
+                        Antes do primeiro protocolo, conferimos as fontes oficiais dos <strong>PLCs nº 3/2026-E (protocolo 9181/2026) e nº 4/2026-E (protocolo 9182/2026)</strong> e corrigimos quatro referências da Versão 1 do manifesto. As adesões registradas anteriormente à revisão permanecem preservadas em histórico separado como <em>"adesões anteriores à revisão (v1)"</em>, vinculadas exclusivamente ao texto original (<a href="manifesto-v1.html" target="_blank" rel="noopener" style="color:#92400e;font-weight:700;">cópia pública da v1 arquivada</a>). O contador desta <strong>Versão 2 (publicada em 01/12/2026)</strong> começou em zero e registra apenas adesões expressas ao texto corrigido, com data e versão exata.
+                    </p>
+                    <ul style="margin: 0; padding-left: 18px; line-height: 1.5;">
+                        <li><strong>1. Água e esgoto:</strong> Retirada a referência ao procedimento MPSP nº 0439.0000192/2025 (que trata de patrimônio público/enriquecimento ilícito no DOESP de 03/07/2025, p. 44) e ao percentual não confirmado de 47,8%. Reconhecido que o PLC 3 (p. 11) já prevê atestado de existência das redes para EIV; pedidos direcionados à capacidade real de atendimento por bairro, demanda adicional e obras necessárias.</li>
+                        <li><strong>2. Área rural e impostos:</strong> Esclarecido que os 1.670,71 ha são estimativa do estudo cidadão (2006 vs. proposta 2026), pedindo comparação com o zoneamento legalmente vigente. Retirada a menção incorreta a "três melhoramentos" no CTN (o art. 32, § 1º menciona dois e há outra hipótese no § 2º; exploração rural comprovada pode manter ITR — STJ Tema 174 e Súmula 626). Os 20.000 m² correspondem à Fração Mínima de Parcelamento (INCRA).</li>
+                        <li><strong>3. Quatro loteamentos:</strong> Corrigida a referência do art. 36 para o <strong>art. 71, § 1º da LC 40/2006, na redação proposta pelo PLC 4/2026-E, página 36</strong>. Esclarecido que o texto legal e o índice ISZ, sozinhos, não demonstram favorecimento nem inserção integral na APA, mas justificam pedido de comparativo objetivo e razão pública.</li>
+                        <li><strong>4. Áreas de risco:</strong> Separadas as bases — 22 áreas da Carta XIII municipal/IPT e 3 setores do arquivo vetorial SGB/CPRM (2023), destacando risco muito alto em Paisagem Colonial/Goianã (Rua Matias de Albuquerque, trecho nº 21). Esclarecido que os 50% de permeabilidade são proposta local (a Lei 12.608/2012 não fixa esse percentual).</li>
+                    </ul>
+                </div>
+
+                <h1 style="font-size: 19px; text-align: center; text-transform: uppercase; margin-bottom: 4px; color: #0f172a;">Manifesto Cidadão e Pedido de Esclarecimentos e Revisão — Versão 2</h1>
                 <p style="font-size: 13.5px; text-align: center; color: #334155; margin-top: 0; margin-bottom: 18px; font-weight: bold;">
-                    "CRESCER EXIGE RESPONSABILIDADE!" — Revisão do Plano Diretor e Lei de Uso e Ocupação do Solo da Estância Turística de São Roque/SP (Minutas das LCs nº 39 e nº 40/2026)
+                    "CRESCER EXIGE RESPONSABILIDADE!" • Publicado em 01/12/2026 • Revisão do Plano Diretor de São Roque/SP (PLC nº 3/2026-E — prot. 9181/2026 e PLC nº 4/2026-E — prot. 9182/2026)
                 </p>
 
                 <div style="border: 2px solid #0f172a; padding: 12px 16px; background: #f8fafc; margin-bottom: 18px; font-family: sans-serif; font-size: 12px; color: #0f172a;">
-                    <strong>DESTINATÁRIOS OFICIAIS:</strong><br>
-                    1. Exmo. Sr. Presidente e Srs. Vereadores da <strong>Câmara Municipal da Estância Turística de São Roque/SP</strong>;<br>
-                    2. Exmo. Sr. Promotor de Justiça de Habitação, Urbanismo e Meio Ambiente do <strong>Ministério Público do Estado de São Paulo (MPSP) — Comarca de São Roque</strong>.<br><br>
-                    <strong>BASE CONSTITUCIONAL E LEGAL:</strong> Art. 5º, XXXIV, "a" (Direito Constitucional de Petição), Art. 182 da CF/88, Arts. 180 e 181 da Constituição Estadual de SP, Lei Federal nº 10.257/2001 (Estatuto da Cidade, art. 2º, II, VI, IX e art. 40, § 4º) e Lei Federal nº 12.608/2012 (Prevenção de Desastres).<br>
-                    <strong>CONTADOR GERAL DE ASSINATURAS VALIDADAS:</strong> <strong>${count.toLocaleString('pt-BR')} subscrições cidadãs auditáveis</strong> (${count} registradas nominalmente neste caderno público) • Gerado em: ${nowStr}.
+                    <strong>DESTINATÁRIOS (COM ENCAMINHAMENTO PRÓPRIO PARA CADA ÓRGÃO):</strong><br>
+                    1. <strong>Câmara Municipal da Estância Turística de São Roque/SP</strong> — pedidos legislativos, dados técnicos e justificativa pública antes da votação;<br>
+                    2. <strong>Ministério Público do Estado de São Paulo (MPSP) — Comarca de São Roque</strong> — comunicação de fatos localizados para avaliação de providências cabíveis.<br><br>
+                    <strong>BASE CONSTITUCIONAL E LEGAL:</strong> Art. 5º, XXXIV, "a" (Direito de Petição), Art. 182 da CF/88, Lei Federal nº 10.257/2001 (Estatuto da Cidade), CTN art. 32 (§§ 1º e 2º), Lei Federal nº 12.608/2012, Lei Estadual nº 11.579/2003 e Lei Federal nº 13.709/2018 (LGPD, arts. 6º e 12).<br>
+                    <strong>VERSÃO DO TEXTO:</strong> <strong>Versão 2 (publicada em 01/12/2026)</strong> • Documento gerado em: ${nowStr}.<br>
+                    <strong>ADESÕES À VERSÃO 2:</strong> <strong>${v2Count.toLocaleString('pt-BR')} adesão(ões) expressa(s)</strong> (contador iniciado em zero em 01/12/2026) • <strong>Histórico anterior à revisão (v1):</strong> ${v1Count.toLocaleString('pt-BR')} registros preservados em arquivo separado.
                 </div>
 
                 <!-- Barra de Navegação Rápida do Documento -->
                 <div style="display: flex; gap: 10px; margin-bottom: 22px; flex-wrap: wrap;">
-                    <a href="#caderno-assinaturas" style="background: #059669; color: #ffffff; padding: 10px 16px; border-radius: 8px; font-weight: 800; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35); font-family: sans-serif;">
-                        👥 Ver Caderno de Assinaturas e Relatos dos Cidadãos (${count}) ▾
-                    </a>
                     <a href="#propostas-emendas" style="background: #2563eb; color: #ffffff; padding: 10px 16px; border-radius: 8px; font-weight: 800; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-family: sans-serif;">
-                        🛡️ Ver as 4 Emendas de Blindagem
+                        🛡️ Ver os 4 Pontos Revisados (v2)
+                    </a>
+                    <a href="#caderno-assinaturas" style="background: #059669; color: #ffffff; padding: 10px 16px; border-radius: 8px; font-weight: 800; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-family: sans-serif;">
+                        📊 Ver Registro Quantitativo e LGPD (v2: ${v2Count} | v1: ${v1Count}) ▾
                     </a>
                 </div>
 
                 <h3 id="propostas-emendas" style="font-size: 15px; text-transform: uppercase; border-bottom: 2px solid #0f172a; padding-bottom: 6px; margin-top: 20px; font-family: sans-serif; letter-spacing: 0.5px;">
-                    I. Dos Impactos Apurados e Propostas de Emendas em Linguagem Simples para Blindar São Roque
+                    I. Quatro Pontos Revisados e Pedidos Objetivos antes da Votação (Versão 2 — 01/12/2026)
                 </h3>
-                <p style="font-size: 12px; color: #334155; margin-top: 6px; margin-bottom: 16px; font-style: italic; line-height: 1.5;">
-                    Com base no diagnóstico técnico do Lakehouse Municipal (cruzamento do Censo IBGE 2022, dados oficiais de saneamento SNIS/ARSESP, mapeamento de risco geológico SGB/CPRM 2023 e sobreposição cartográfica da Lei 2006 vs. Minutas 2026), os cidadãos abaixo subscritos requerem a incorporação das seguintes <strong>Propostas de Emendas Modificativas, Supressivas e Aditivas</strong> para blindar o município antes de qualquer votação:
-                </p>
 
                 <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 22px;">
-                    <!-- 1. Saneamento: Prédios Altos Chegando PRIMEIRO -->
+                    <!-- 1. Água e esgoto -->
                     <div style="border-left: 4px solid #2563eb; background: #f8fafc; padding: 12px 14px; border-radius: 0 8px 8px 0; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
                         <h4 style="font-size: 13px; margin: 0 0 6px 0; color: #1e3a8a; text-transform: uppercase; font-family: sans-serif; font-weight: 800;">
-                            1. Prédios Altos Chegando PRIMEIRO: Garantia de Água na Torneira e Esgoto ANTES de Prédios
+                            1. Água e Esgoto: Capacidade Real por Bairro, Demanda Adicional e Obras Necessárias
                         </h4>
                         <p style="font-size: 12px; margin: 0 0 8px 0; color: #334155; line-height: 1.55;">
-                            <strong>O problema apurado:</strong> São Roque coleta e trata apenas cerca de <strong>47,8% do esgoto gerado</strong> (SNIS/ARSESP — Inquérito Civil MPSP nº 0439.0000192/2025). As minutas das leis elevam a altura máxima de prédios para até 30 metros (10 andares) e multiplicam a densidade urbana sem exigir expansão prévia de saneamento. Se os prédios chegarem antes dos canos e das estações, faltará água nas torneiras e o esgoto sem tratamento transbordará nos córregos e rios.
+                            <strong>Contexto verificado:</strong> O acervo oficial aponta defasagem histórica no esgotamento sanitário — no SNIS (2022), 39.581 de 79.484 habitantes (49,8%) contavam com coleta de esgoto; no relatório da ARSESP (2020, p. 6), a cobertura com coleta era de 71,5% ante meta contratual de 90%. O PLC 3/2026-E (p. 11) já exige atestado de existência das redes e diretrizes da concessionária para o Estudo de Impacto de Vizinhança (EIV). Contudo, a simples existência de tubulação na rua não informa quanta demanda adicional a rede e as estações conseguem atender.
                         </p>
                         <div style="background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 6px; padding: 10px 12px; font-family: sans-serif; font-size: 11.5px; color: #1e40af; line-height: 1.5;">
-                            <strong>🛡️ PROPOSTA DE EMENDA CIDADÃ (Trava de Saneamento):</strong><br>
-                            <em>"Fica expressamente vedada a aprovação de projetos, concessão de alvarás de construção ou expedição de 'habite-se' para novos edifícios residenciais multifamiliares de médio e grande porte (acima de 3 pavimentos) e novos loteamentos sem que a concessionária de saneamento emita Atestado de Viabilidade Hídrica com garantia de vazão contínua E comprove a interligação efetiva a rede coletora e estação de tratamento de esgoto (ETE) em pleno funcionamento. Primeiro a garantia de água na torneira e esgoto tratado, DEPOIS os prédios."</em>
+                            <strong>🛡️ PEDIDO E PROPOSTA (Versão 2):</strong><br>
+                            Solicitamos a publicação da capacidade disponível de água e esgoto por bairro, da demanda adicional estimada para os novos índices urbanísticos e das obras necessárias de ampliação. Propomos distinguir formalmente em lei a <strong>comprovação de viabilidade técnica</strong> (antes da aprovação do projeto) da <strong>comprovação de ligação e funcionamento efetivo</strong> das redes e tratamento (antes da ocupação / habite-se).
                         </div>
                     </div>
 
-                    <!-- 2. Zona Rural e Chácaras Ameaçadas -->
+                    <!-- 2. Área rural e IPTU -->
                     <div style="border-left: 4px solid #16a34a; background: #f8fafc; padding: 12px 14px; border-radius: 0 8px 8px 0; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
                         <h4 style="font-size: 13px; margin: 0 0 6px 0; color: #14532d; text-transform: uppercase; font-family: sans-serif; font-weight: 800;">
-                            2. Zona Rural &amp; Chácaras Ameaçadas: Proteção dos 1.670 Hectares de Sítios e Escudo contra IPTU Abusivo
+                            2. Área Rural, Comparativo com o Zoneamento Vigente e Efeitos sobre ITR e IPTU
                         </h4>
                         <p style="font-size: 12px; margin: 0 0 8px 0; color: #334155; line-height: 1.55;">
-                            <strong>O problema apurado:</strong> O estudo cartográfico oficial comprovou que as minutas reduzem a Zona Rural em 12,74%, eliminando <strong>1.670,71 hectares</strong> de solo rural tradicional. Ao transformar essas áreas em zonas urbanas ou de expansão, ameaça-se sitiantes, produtores rurais e famílias chacareiras com a conversão compulsória do ITR federal em IPTU urbano impagável em estradas de terra sem água encanada, sem rede de esgoto e sem serviços públicos, empurrando famílias históricas para a venda forçada e especulação imobiliária.
+                            <strong>Contexto verificado:</strong> A diferença de <strong>1.670,71 hectares</strong> (-12,7%) corresponde ao cálculo cidadão comparando o mapa de 2006 com a proposta de 2026. Para saber quantos hectares a votação efetivamente retira da zona rural, é indispensável comparar os PLCs com o <strong>zoneamento legalmente vigente</strong> (incluindo leis posteriores a 2006). Quanto à tributação, o efeito entre ITR e IPTU não é automático para toda propriedade: depende do CTN (art. 32, §§ 1º e 2º) e da destinação econômica do imóvel — a exploração rural comprovada pode manter a incidência de ITR mesmo dentro da zona urbana (STJ, Tema 174 e Súmula 626). Em São Roque, os 20.000 m² correspondem à Fração Mínima de Parcelamento registrada pelo INCRA.
                         </p>
                         <div style="background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 6px; padding: 10px 12px; font-family: sans-serif; font-size: 11.5px; color: #166534; line-height: 1.5;">
-                            <strong>🛡️ PROPOSTA DE EMENDA CIDADÃ (Blindagem do Solo Rural e das Chácaras):</strong><br>
-                            <em>"Fica restaurada na íntegra a delimitação da Macrozona Rural do município, recompondo os 1.670,71 hectares retirados nas minutas e mantendo a exigência do módulo rural INCRA (20.000 m²). Fica terminantemente proibida a cobrança de IPTU sobre sítios, chácaras e propriedades rurais que não contem com pelo menos 3 melhoramentos urbanos essenciais (água tratada, rede coletora de esgoto e pavimentação com drenagem), resguardando os produtores rurais, a Mata Atlântica e a vocação turística de São Roque."</em>
+                            <strong>🛡️ PEDIDO E PROPOSTA (Versão 2):</strong><br>
+                            Defendemos a manutenção da zona rural e solicitamos: (a) mapa oficial das áreas que efetivamente mudam frente ao zoneamento legalmente vigente; (b) identificação das propriedades rurais produtivas atingidas; e (c) nota técnica explicando os efeitos tributários (ITR/IPTU) e os procedimentos de resguardo para produtores e chacareiros.
                         </div>
                     </div>
 
-                    <!-- 3. Spot Zoning: Critérios Transparentes e Estudos -->
+                    <!-- 3. Quatro loteamentos -->
                     <div style="border-left: 4px solid #ea580c; background: #f8fafc; padding: 12px 14px; border-radius: 0 8px 8px 0; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
                         <h4 style="font-size: 13px; margin: 0 0 6px 0; color: #7c2d12; text-transform: uppercase; font-family: sans-serif; font-weight: 800;">
-                            3. Fim do Spot Zoning (Privilégios Pontuais): Critérios Transparentes e Estudos Antes de Mudar Zoneamento
+                            3. Quatro Loteamentos (Art. 71, § 1º — PLC 4, p. 36) e Critérios Transparentes
                         </h4>
                         <p style="font-size: 12px; margin: 0 0 8px 0; color: #334155; line-height: 1.55;">
-                            <strong>O problema apurado:</strong> A modelagem geoespacial identificou enclaves com Índice de Spot Zoning Crítico (ISZ ≥ 70) — áreas onde as regras foram alteradas sob medida para beneficiar terrenos ou empreendimentos pontuais —, além de casuísmos explícitos como o § 1º do art. 36 da Minuta da LC 40/2026, que blinda quatro loteamentos fechados dentro da bacia de mananciais protegida (Carmo e APA Itupararanga). Mudança de zoneamento sem critérios objetivos e transparentes desrespeita a vizinhança e estimula privilégios indevidos.
+                            <strong>Contexto verificado:</strong> O <strong>art. 71, § 1º da LC 40/2006, na redação proposta pelo PLC 4/2026-E (página 36)</strong>, remete o tamanho mínimo dos lotes de <em>Planalto Verde</em>, <em>Parque Taxaquara</em>, <em>Chácaras Primavera</em> e <em>Patrimônio do Carmo</em> ao contrato padrão ou ao registro imobiliário. O dispositivo e o índice de contraste calculado pelo site (ISZ), sozinhos, não demonstram favorecimento nem que os quatro loteamentos estejam integralmente na APA, mas justificam pedido objetivo de explicações antes do voto.
                         </p>
                         <div style="background: #fff7ed; border: 1.5px solid #fdba74; border-radius: 6px; padding: 10px 12px; font-family: sans-serif; font-size: 11.5px; color: #9a3412; line-height: 1.5;">
-                            <strong>🛡️ PROPOSTA DE EMENDA CIDADÃ (Critérios Transparentes e Estudos Públicos Obrigatórios):</strong><br>
-                            <em>"Fica revogado o § 1º do art. 36 da Minuta da LC 40/2026 e proibida qualquer alteração de zoneamento feita sob medida para glebas ou empreendimentos isolados. Qualquer proposta de mudança de zoneamento, elevação de gabarito ou expansão de perímetro urbano somente poderá ser apreciada e votada exclusivamente nos momentos formais de revisão periódica e global do Plano Diretor, vedadas leis avulsas fora desses ciclos, e sempre mediante a publicação com 30 dias de antecedência no Portal da Transparência e realização de audiência pública específica dos seguintes estudos técnicos oficiais: (1) Estudo de Impacto de Vizinhança (EIV), (2) Estudo de Viabilidade Ambiental (EVA) e (3) Laudo Hidrológico oficial de capacidade de drenagem e esgotamento."</em>
+                            <strong>🛡️ PEDIDO E PROPOSTA (Versão 2):</strong><br>
+                            Solicitamos quadro comparativo oficial informando, antes da votação: (1) qual seria o lote mínimo pela regra geral; (2) qual passa a valer em cada um dos quatro loteamentos; (3) quem pode ser beneficiado pela diferença; e (4) qual razão pública e tratamento conferido a áreas semelhantes justificam a exceção. Propomos ainda critérios objetivos, publicação prévia dos estudos técnicos (EIV, estudos ambientais e hidrológicos) e audiência pública para alterações de zoneamento.
                         </div>
                     </div>
 
-                    <!-- 4. Risco Geológico e Enchentes -->
+                    <!-- 4. Áreas de risco -->
                     <div style="border-left: 4px solid #dc2626; background: #f8fafc; padding: 12px 14px; border-radius: 0 8px 8px 0; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
                         <h4 style="font-size: 13px; margin: 0 0 6px 0; color: #7f1d1d; text-transform: uppercase; font-family: sans-serif; font-weight: 800;">
-                            4. Proteção da Vida nas 22 Áreas de Risco Geológico e Enchentes (CPRM 2023 / Lei Federal 12.608/2012)
+                            4. Enchentes, Encostas e Áreas de Risco (Carta XIII / IPT &amp; SGB 2023)
                         </h4>
                         <p style="font-size: 12px; margin: 0 0 8px 0; color: #334155; line-height: 1.55;">
-                            <strong>O problema apurado:</strong> O Serviço Geológico do Brasil mapeou 22 setores com risco alto e muito alto (R3/R4) para deslizamentos de morros e inundações em São Roque (Junqueira, Goianã, Vinhedos, Mosteiro, Cambará e Vila do Carmo). As minutas elevam a Taxa de Ocupação para 70% a 80%, aumentando a impermeabilização a montante desses locais vulneráveis e expondo famílias ao perigo de desastres provocados pelas chuvas.
+                            <strong>Contexto verificado:</strong> A Carta XIII municipal / levantamento do IPT apresenta 22 áreas prioritárias (sem R4 naquele recorte), enquanto o arquivo vetorial do Serviço Geológico do Brasil (SGB/CPRM, 2023) examinado contém 3 setores — destacando o setor de <strong>risco muito alto por movimento de massa em Paisagem Colonial / Goianã (Rua Matias de Albuquerque, estimativa de 46 imóveis e 230 pessoas)</strong>, sobreposto à zona residencial proposta no trecho nº 21. A Lei Federal nº 12.608/2012 não fixa 50% de permeabilidade — esse patamar consta abaixo como proposta local condicionada a justificativa técnica.
                         </p>
                         <div style="background: #fef2f2; border: 1.5px solid #fca5a5; border-radius: 6px; padding: 10px 12px; font-family: sans-serif; font-size: 11.5px; color: #991b1b; line-height: 1.5;">
-                            <strong>🛡️ PROPOSTA DE EMENDA CIDADÃ (Salvaguarda de Vidas contra Desastres):</strong><br>
-                            <em>"Fica expressamente vedado o aumento da Taxa de Ocupação e da densidade construtiva nas bacias de contribuição a montante dos 22 setores de risco geológico mapeados pelo SGB/CPRM e pela Defesa Civil. Nas encostas e várzeas vulneráveis, a Taxa de Permeabilidade mínima do solo deverá ser mantida em 50% do lote, com implantação obrigatória de reservatórios de contenção de águas pluviais, em estrito cumprimento à Lei Federal nº 12.608/2012."</em>
+                            <strong>🛡️ PEDIDO E PROPOSTA (Versão 2):</strong><br>
+                            Solicitamos que a Prefeitura apresente o comparativo entre a Carta XIII e o mapeamento SGB/CPRM 2023, mostre o setor de Paisagem Colonial/Goianã no mapa, informe qual ocupação já é permitida, delimite a bacia de contribuição das águas pluviais a montante e indique expressamente qual regra protege as famílias em cada trecho — avaliando a adoção local de taxa mínima de permeabilidade de 50% e dispositivos de contenção pluvial mediante justificativa técnica.
                         </div>
                     </div>
                 </div>
 
                 <h3 id="caderno-assinaturas" style="font-size: 15px; text-transform: uppercase; border-bottom: 2px solid #0f172a; padding-bottom: 6px; margin-top: 28px; font-family: sans-serif; letter-spacing: 0.5px; color: #0f172a;">
-                    II. Caderno Auditável de Subscritores Validados por CPF e Relatos dos Cidadãos (Padrão LGPD / SHA-256)
+                    II. Registro Quantitativo de Adesões e Proteção de Dados (LGPD — Lei nº 13.709/2018, arts. 6º e 12)
                 </h3>
-                <p style="font-size: 12px; color: #475569; font-family: sans-serif; margin-bottom: 14px; line-height: 1.5;">
-                    Cada assinatura abaixo teve seu CPF validado pelo algoritmo Módulo-11 da Receita Federal e encontra-se protegida por máscara oficial LGPD (Lei nº 13.709/2018) e código de integridade criptográfica SHA-256. Abaixo constam as <strong>vozes e relatos de impacto direto</strong> manifestados pelos moradores e produtores rurais de São Roque:
-                </p>
-
-                <!-- 1. Cartões Responsivos de Relatos dos Cidadãos (Visível Imediatamente em Celulares e Telas) -->
-                <div class="public-doc-signatures-cards" style="margin-bottom: 22px;">
-                    ${cardsHtml}
-                </div>
-
-                <!-- 2. Tabela Sinóptica Auditável para Impressão e Protocolo Oficial -->
-                <h4 style="font-size: 12.5px; text-transform: uppercase; margin: 18px 0 8px 0; color: #334155; font-family: sans-serif; letter-spacing: 0.5px;">
-                    Tabela Sinóptica Auditável para Protocolo Oficial (Câmara Municipal &amp; MPSP):
-                </h4>
-                <div style="overflow-x: auto;">
-                    <table style="width: 100%; border-collapse: collapse; font-family: sans-serif; font-size: 11.5px; color: #0f172a;">
-                        <thead>
-                            <tr style="background: #e2e8f0;">
-                                <th style="border: 1px solid #94a3b8; padding: 6px 8px;">Nº</th>
-                                <th style="border: 1px solid #94a3b8; padding: 6px 8px;">Nome (LGPD)</th>
-                                <th style="border: 1px solid #94a3b8; padding: 6px 8px;">Bairro / Vínculo</th>
-                                <th style="border: 1px solid #94a3b8; padding: 6px 8px;">CPF (LGPD)</th>
-                                <th style="border: 1px solid #94a3b8; padding: 6px 8px;">Protocolo SHA-256</th>
-                                <th style="border: 1px solid #94a3b8; padding: 6px 8px;">Relato de Impacto</th>
-                                <th style="border: 1px solid #94a3b8; padding: 6px 8px;">Data/Hora</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${rowsHtml}
-                        </tbody>
-                    </table>
+                <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 14px 16px; font-family: sans-serif; font-size: 12px; color: #1e293b; line-height: 1.6;">
+                    <p style="margin: 0 0 10px 0;">
+                        <strong>• Adesões expressas à Versão 2 (publicada em 01/12/2026):</strong> <strong>${v2Count.toLocaleString('pt-BR')}</strong> registro(s), colhido(s) após a publicação da Nota de Esclarecimento com registro individual de data, hora e versão exata do texto apresentado.
+                    </p>
+                    <p style="margin: 0 0 10px 0;">
+                        <strong>• Histórico de adesões anteriores à revisão (Versão 1):</strong> <strong>${v1Count.toLocaleString('pt-BR')}</strong> registro(s) preservado(s) separadamente e vinculado(s) exclusivamente ao <a href="manifesto-v1.html" target="_blank" rel="noopener" style="color:#0f172a;font-weight:700;">texto original da mobilização (v1)</a>. Nenhuma adesão da Versão 1 foi transferida automaticamente para a Versão 2.
+                    </p>
+                    <p style="margin: 0; color: #475569;">
+                        <strong>Proteção de dados na cópia pública:</strong> Em observância aos arts. 6º e 12 da LGPD (Lei nº 13.709/2018), esta cópia destinada à consulta pública e impressão <strong>omite CPFs, códigos individuais e relatos identificáveis</strong>. Caso a Câmara Municipal ou o Ministério Público necessite conferir o caderno de registros, solicitamos orientação sobre o canal adequado para entrega protegida desses dados.
+                    </p>
                 </div>
             </div>
         `;
@@ -902,14 +861,14 @@ window.AppPetition = {
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Documento Público • Petição Crescer Exige Responsabilidade - São Roque/SP</title>
+    <title>Manifesto Versão 2 (01/12/2026) &amp; Nota de Esclarecimento • Plano Diretor de São Roque/SP</title>
     <style>
         body { background: #f1f5f9; margin: 24px; font-family: sans-serif; }
         @media print {
             body { background: #fff; margin: 0; padding: 12mm; }
             .public-doc-sheet { padding: 0 !important; }
             a { text-decoration: none !important; color: inherit !important; }
-            tr { page-break-inside: avoid; }
+            tr, div { page-break-inside: avoid; }
         }
     </style>
 </head>
@@ -1168,6 +1127,22 @@ window.AppPetition = {
             });
         }
 
+        // Abas do Registro de Adesões (Versão 2 vs. Histórico v1)
+        const tabSigV2 = document.getElementById('tabSigV2');
+        const tabSigV1 = document.getElementById('tabSigV1');
+        if (tabSigV2) {
+            tabSigV2.addEventListener('click', () => {
+                this.activeSigTab = 'v2';
+                this.renderRecentSignaturesList(this.currentFilter);
+            });
+        }
+        if (tabSigV1) {
+            tabSigV1.addEventListener('click', () => {
+                this.activeSigTab = 'v1';
+                this.renderRecentSignaturesList(this.currentFilter);
+            });
+        }
+
         // Campo de Busca / Filtro no Caderno de Assinaturas
         const searchInput = document.getElementById('sigSearchInput');
         if (searchInput) {
@@ -1205,11 +1180,11 @@ window.AppPetition = {
         // 1. Sincronização automática entre abas/janelas do mesmo navegador
         if (typeof window !== 'undefined' && window.addEventListener) {
             window.addEventListener('storage', (e) => {
-                const currentKey = (window.AppConfig && window.AppConfig.PETITION && window.AppConfig.PETITION.STORAGE_KEY) || 'srq_plano_diretor_peticao_real_v2';
-                if (!e.key || e.key === currentKey || e.key.startsWith('srq_plano_diretor')) {
-                    const prevCount = this.getAllAuditSignatures().length;
+                const currentKey = (window.AppConfig && window.AppConfig.PETITION && window.AppConfig.PETITION.STORAGE_KEY) || 'srq_plano_diretor_peticao_v2_20261201';
+                if (!e.key || e.key === currentKey) {
+                    const prevCount = this.getTotalCount();
                     this.loadFromStorage();
-                    const newCount = this.getAllAuditSignatures().length;
+                    const newCount = this.getTotalCount();
                     this.updateAllCounters(newCount > prevCount);
                     if (newCount > prevCount && this.signatures.length > 0) {
                         const latest = this.signatures[this.signatures.length - 1];
@@ -1219,16 +1194,15 @@ window.AppPetition = {
             });
         }
 
-        // 2. Polling contínuo e silencioso a cada 12 segundos (captura novas assinaturas em tempo real)
+        // 2. Polling contínuo e silencioso a cada 12 segundos (captura novas adesões em tempo real)
         if (!this._livePollInterval) {
             this._livePollInterval = setInterval(() => {
-                const prevCount = this.getAllAuditSignatures().length;
+                const prevV2 = this.getTotalCount();
                 this.loadFromStorage();
-                const newCount = this.getAllAuditSignatures().length;
-                if (newCount !== prevCount) {
+                const newV2 = this.getTotalCount();
+                if (newV2 !== prevV2) {
                     this.updateAllCounters(true);
                 }
-                this.syncGlobalCountFromCloud();
                 this.syncWithRemoteWebhook();
             }, 12000);
         }
@@ -1284,14 +1258,14 @@ window.AppPetition = {
                     return;
                 }
 
-                const sigs = this.getAllAuditSignatures();
+                // Exibe no toast ao vivo APENAS adesões da Versão 2 (para não atribuir adesões v1 ao texto corrigido)
+                const sigs = this.getV2Signatures();
                 if (!sigs || sigs.length === 0) return;
 
-                // Prioriza assinaturas que tenham relatos reais dos moradores para a rotatividade
+                // Prioriza adesões da v2 que tenham relatos dos moradores
                 const withComments = sigs.filter(s => s.comment && s.comment.trim() && s.comment.trim() !== '—');
                 const pool = withComments.length >= 3 ? withComments : sigs;
 
-                // Prioriza as assinaturas mais recentes do pool (últimas 25)
                 const poolSize = Math.min(pool.length, 25);
                 let nextIdx = Math.floor(Math.random() * poolSize);
                 if (nextIdx === lastIdx && poolSize > 1) {
@@ -1314,6 +1288,7 @@ window.AppPetition = {
         const timeEl = document.getElementById('petitionLiveToastTime');
         const statusEl = document.getElementById('petitionLiveToastStatus');
 
+        const isV2 = this.isV2Signature(sig);
         const maskedName = this.maskName(sig.name || 'Cidadão de São Roque');
         const bairro = sig.bairro || 'São Roque';
         const vinculo = sig.vinculo || 'Morador';
@@ -1321,16 +1296,18 @@ window.AppPetition = {
         const hasComment = commentText.length > 0 && commentText !== '—';
 
         if (statusEl) {
-            if (isImmediate) {
-                statusEl.textContent = hasComment ? 'Assinatura com Relato!' : 'Assinatura Validada Agora!';
+            if (!isV2) {
+                statusEl.textContent = 'Histórico v1 • Adesão anterior à revisão';
+            } else if (isImmediate) {
+                statusEl.textContent = hasComment ? 'Versão 2 • Adesão com Relato!' : 'Versão 2 • Adesão Registrada!';
             } else if (hasComment) {
-                statusEl.textContent = 'Voz do Bairro • Relato de Morador';
+                statusEl.textContent = 'Versão 2 • Relato de Morador';
             } else {
-                statusEl.textContent = 'Ao Vivo • Mobilização Cidadã';
+                statusEl.textContent = 'Versão 2 (01/12/2026) • Mobilização';
             }
         }
         if (timeEl) {
-            timeEl.textContent = isImmediate ? 'há instantes' : (sig.number ? `#${sig.number} no caderno` : 'recente');
+            timeEl.textContent = isImmediate ? 'há instantes' : (sig.v2Number ? `#${sig.v2Number} (v2)` : 'recente');
         }
         if (bodyEl) {
             if (hasComment) {
@@ -1348,7 +1325,7 @@ window.AppPetition = {
                     <div style="font-size: 12px; color: #e2e8f0; line-height: 1.45;">
                         <strong>${this.escapeHtml(maskedName)}</strong>
                         <span style="color: #94a3b8; font-size: 11px;"> • ${this.escapeHtml(bairro)} (${this.escapeHtml(vinculo)})</span>
-                        <div style="color: #6ee7b7; font-size: 11px; margin-top: 2px;">Assinou a Petição contra o adensamento predatório!</div>
+                        <div style="color: #6ee7b7; font-size: 11px; margin-top: 2px;">Apoiou a Versão 2 (01/12/2026) do manifesto!</div>
                     </div>
                 `;
             }

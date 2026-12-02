@@ -184,12 +184,12 @@ window.AppMap = {
                         <div class="impact-banner-top">
                             <span class="impact-badge hoje">
                                 <span class="impact-beacon blue"></span>
-                                LEI VIGENTE (2006)
+                                REFERÊNCIA BASE (2006)
                             </span>
-                            <span class="impact-tag">PARÂMETROS ATUAIS</span>
+                            <span class="impact-tag">COMPARATIVO CARTOGRÁFICO</span>
                         </div>
                         <div class="impact-banner-headline">
-                            <strong>Gabarito máximo de 9m (2 andares)</strong> e cinturão rural protegido. Veja como a cidade é hoje antes da votação da nova proposta.
+                            <strong>Mapa-base de 2006:</strong> Usado na comparação cidadã com os PLCs 3 e 4/2026-E. Pedimos também o comparativo oficial com o zoneamento legalmente vigente após alterações posteriores a 2006.
                         </div>
                         <div class="impact-banner-cta">
                             <i data-lucide="hand" style="width: 14px; height: 14px;"></i>
@@ -211,16 +211,16 @@ window.AppMap = {
                         <div class="impact-banner-top">
                             <span class="impact-badge alerta">
                                 <span class="impact-beacon amber"></span>
-                                VOTAÇÃO IMINENTE NA CÂMARA
+                                PLCs 3 E 4/2026-E • VERSÃO 2 (01/12/2026)
                             </span>
-                            <span class="impact-tag danger">URGÊNCIA CIDADÃ</span>
+                            <span class="impact-tag danger">REVISÃO DOCUMENTAL</span>
                         </div>
                         <div class="impact-banner-headline">
-                            Elimina <strong>1.670 ha de solo rural (-12,7%)</strong> e dobra áreas de prédios onde a Sabesp trata apenas <strong>47,8% do esgoto</strong>.
+                            Estimativa cidadã (2006 vs. 2026): <strong>-1.670,71 ha de zona rural</strong>. Pedimos mapa frente ao vigente e capacidade real de água e esgoto por bairro.
                         </div>
                         <div class="impact-banner-cta">
                             <i data-lucide="hand" style="width: 14px; height: 14px;"></i>
-                            <span>Toque em qualquer bairro para abrir o Raio-X pericial</span>
+                            <span>Toque em qualquer bairro para abrir o diagnóstico revisado</span>
                             <i data-lucide="chevron-right" style="width: 14px; height: 14px; margin-left: auto;"></i>
                         </div>
                     </div>
@@ -238,16 +238,16 @@ window.AppMap = {
                         <div class="impact-banner-top">
                             <span class="impact-badge critico">
                                 <span class="impact-beacon red"></span>
-                                AUDITORIA DE PRIVILÉGIOS ATIVA
+                                ÍNDICE DE CONTRASTE (ISZ) • VERSÃO 2
                             </span>
-                            <span class="impact-tag red">SPOT ZONING DETECTADO</span>
+                            <span class="impact-tag red">PEDIDO DE JUSTIFICATIVA</span>
                         </div>
                         <div class="impact-banner-headline">
-                            <strong>Regras sob medida para grandes glebas:</strong> Prédios de até 100m e TO de 60% concedidos a grupos privados, contrastando com o entorno.
+                            <strong>Contraste com o entorno (ISZ):</strong> O índice destaca saltos de altura/ocupação que merecem justificativa pública antes do voto (sozinho, não demonstra favorecimento).
                         </div>
                         <div class="impact-banner-cta">
                             <i data-lucide="hand" style="width: 14px; height: 14px;"></i>
-                            <span>Toque na área vermelha ou em qualquer zona para auditar</span>
+                            <span>Toque na área vermelha ou em qualquer zona para conferir</span>
                             <i data-lucide="chevron-right" style="width: 14px; height: 14px; margin-left: auto;"></i>
                         </div>
                     </div>

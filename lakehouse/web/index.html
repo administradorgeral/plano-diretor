@@ -19,7 +19,7 @@
     <!-- Arquitetura Modular CSS -->
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/components.css">
-    <link rel="stylesheet" href="css/modals.css?v=20261123_relatos">
+    <link rel="stylesheet" href="css/modals.css?v=20261201_v2">
 </head>
 
 <body>
@@ -27,52 +27,54 @@
     <!-- Container Principal do Mapa -->
     <div id="map"></div>
 
-    <!-- 1. Alternador de Modo no Topo Esquerdo (Inicia em Spot Zoning com hint suave em Proposta) -->
+    <!-- 1. Alternador de Modo no Topo Esquerdo -->
     <div class="segmented-control">
-        <button class="segment-btn" id="btnHoje" data-mode="hoje">Hoje (2006)</button>
+        <button class="segment-btn" id="btnHoje" data-mode="hoje">Ref. 2006</button>
         <button class="segment-btn pulse-hint" id="btnProposta" data-mode="proposta">Proposta (2026)</button>
-        <button class="segment-btn active" id="btnSpotZoning" data-mode="spot_zoning" style="color: #f87171;">Spot
-            Zoning</button>
+        <button class="segment-btn active" id="btnSpotZoning" data-mode="spot_zoning" style="color: #f87171;">Contraste (ISZ)</button>
     </div>
 
-    <!-- 2. Ações no Topo Direito: Botão da Petição "> Crescer exige responsabilidade!" + Contador Real -->
+    <!-- 2. Ações no Topo Direito: Botão da Petição v2 + Nota de Esclarecimento -->
     <div class="top-actions">
         <button type="button" class="btn-petition top-petition-btn" id="btnTopPetition"
-            title="Assinar Petição Pública: Crescer exige responsabilidade!">
+            title="Assinar Manifesto (Versão 2 • 01/12/2026): Crescer exige responsabilidade!">
             <span class="pulse-dot"></span>
             <i data-lucide="pen-tool" style="width: 14px; height: 14px; color: #a7f3d0; flex-shrink: 0;"></i>
-            <span class="petition-label-text">ASSINAR PETIÇÃO AGORA!</span>
-            <span class="petition-counter-pill">
+            <span class="petition-label-text">ASSINAR VERSÃO 2</span>
+            <span class="petition-counter-pill" title="Adesões à Versão 2 (iniciada em 01/12/2026)">
                 <span data-petition-count>0</span>
             </span>
+        </button>
+        <button class="top-action-btn" id="btnTopClarification" title="Nota de Esclarecimento (o que mudou na v2)" style="border-color: rgba(251, 191, 36, 0.55); color: #fde68a;">
+            <i data-lucide="file-warning" style="width: 16px; height: 16px;"></i>
         </button>
         <button class="top-action-btn" id="btnRecenter" title="Centralizar Mapa">
             <i data-lucide="crosshair" style="width: 16px; height: 16px;"></i>
         </button>
-        <button class="top-action-btn" id="btnTopRaioX" title="Diagnóstico de Impacto Negativo da Região">
+        <button class="top-action-btn" id="btnTopRaioX" title="Resumo e Aviso da Revisão (v2)">
             <i data-lucide="scan" style="width: 16px; height: 16px;"></i>
         </button>
-        <button class="top-action-btn" id="btnInfo" title="Fontes de Dados e Fórmulas Matemáticas">
+        <button class="top-action-btn" id="btnInfo" title="Fontes de Dados e Metodologia">
             <i data-lucide="info" style="width: 16px; height: 16px;"></i>
         </button>
     </div>
 
-    <!-- 3. Alerta Informativo Superior (Banner Pericial de Alto Impacto) -->
+    <!-- 3. Alerta Informativo Superior -->
     <div class="impact-banner visible mode-spot" id="impactBanner">
         <div class="impact-banner-inner">
             <div class="impact-banner-top">
                 <span class="impact-badge critico">
                     <span class="impact-beacon red"></span>
-                    AUDITORIA DE PRIVILÉGIOS ATIVA
+                    ÍNDICE DE CONTRASTE (ISZ) • VERSÃO 2
                 </span>
-                <span class="impact-tag red">SPOT ZONING DETECTADO</span>
+                <span class="impact-tag red">PEDIDO DE JUSTIFICATIVA</span>
             </div>
             <div class="impact-banner-headline">
-                <strong>Regras sob medida para grandes glebas:</strong> Prédios de até 100m e TO de 60% concedidos a grupos privados, contrastando com o entorno.
+                <strong>Contraste com o entorno (ISZ):</strong> O índice destaca saltos de altura/ocupação que merecem justificativa pública antes do voto (sozinho, não demonstra favorecimento).
             </div>
             <div class="impact-banner-cta">
                 <i data-lucide="hand" style="width: 14px; height: 14px;"></i>
-                <span>Toque na área vermelha ou em qualquer zona para auditar</span>
+                <span>Toque na área vermelha ou em qualquer zona para conferir</span>
                 <i data-lucide="chevron-right" style="width: 14px; height: 14px; margin-left: auto;"></i>
             </div>
         </div>
@@ -106,7 +108,7 @@
         <div class="sheet-header">
             <div class="sheet-badge-urgente">
                 <span class="beacon-pulse-red"></span>
-                <span>VOTAÇÃO IMINENTE NA CÂMARA MUNICIPAL</span>
+                <span>PLCs 3 E 4/2026-E • VERSÃO 2 (01/12/2026)</span>
             </div>
             <button type="button" class="sheet-close-btn" id="btnDismissSheet" title="Explorar o Mapa" aria-label="Fechar e ver o mapa">
                 <i data-lucide="x" style="width: 16px; height: 16px;"></i>
@@ -114,47 +116,66 @@
         </div>
 
         <div class="sheet-body">
+            <!-- Aviso Claro da Revisão Documental (Página Inicial) -->
+            <div class="revision-notice-box" id="homeRevisionNotice" style="margin-bottom: 12px;">
+                <div class="revision-notice-header">
+                    <span class="revision-version-badge">📋 Nota de Esclarecimento • Versão 2 (01/12/2026)</span>
+                </div>
+                <div>
+                    Conferimos as fontes e corrigimos quatro informações. Aqui você pode ler o que mudou e consultar o texto original. Se você já assinou, sua adesão anterior foi preservada. Apoiar a versão corrigida é uma nova decisão sua.
+                </div>
+                <div class="revision-notice-actions">
+                    <button type="button" class="revision-pill-btn" id="btnSheetOpenClarification">📋 Ler o que mudou (Nota de Esclarecimento)</button>
+                    <a class="revision-pill-btn secondary" href="manifesto-v1.html" target="_blank" rel="noopener">📄 Consultar texto original (v1)</a>
+                </div>
+            </div>
+
             <h2 class="sheet-headline">
-                A Câmara vai votar o novo Plano Diretor de São Roque a qualquer momento.
+                Revisão do Plano Diretor de São Roque (PLCs 3 e 4/2026-E)
             </h2>
             <p class="sheet-lead">
-                Entenda em 30 segundos o que está em jogo antes da aprovação final e faça sua voz valer para proteger seu bairro:
+                Quatro pontos que merecem resposta pública da Prefeitura e da Câmara antes da votação:
             </p>
 
-            <!-- Os 3 Impactos na Vida Real com Ícones Grandes -->
+            <!-- Os 4 Pontos Revisados -->
             <div class="sheet-impact-cards">
                 <div class="sheet-impact-card h2o">
                     <div class="sheet-impact-icon">🚰</div>
                     <div class="sheet-impact-content">
-                        <h4>Prédios altos chegando PRIMEIRO</h4>
-                        <p>sem garantia de água na torneira nem tratamento de esgoto.</p>
+                        <h4>1. Água e esgoto (capacidade real)</h4>
+                        <p>Pedimos capacidade por bairro, demanda adicional e obras — além do atestado de existência de redes (PLC 3, p. 11).</p>
                     </div>
                 </div>
 
                 <div class="sheet-impact-card rural">
                     <div class="sheet-impact-icon">🚜</div>
                     <div class="sheet-impact-content">
-                        <h4>Zona Rural , Chácaras Ameaçadas</h4>
-                        <p>diminuição de 1.670 hectares de sítios.</p>
+                        <h4>2. Área rural e ITR / IPTU</h4>
+                        <p>Estimativa cidadã aponta -1.670,71 ha frente a 2006; pedimos mapa frente ao vigente e esclarecimento tributário.</p>
                     </div>
                 </div>
 
                 <div class="sheet-impact-card green">
-                    <div class="sheet-impact-icon">🌲</div>
+                    <div class="sheet-impact-icon">⚖️</div>
                     <div class="sheet-impact-content">
-                        <h4>Spot Zoning</h4>
-                        <p>mudar o zoneamento sem usar <strong>critérios transparentes</strong>.</p>
+                        <h4>3. Quatro loteamentos (art. 71, § 1º) e 4. Áreas de risco</h4>
+                        <p>Pedimos comparativo da regra da p. 36 do PLC 4 e medidas de proteção nas áreas da Carta XIII e SGB 2023 (ex.: Paisagem Colonial/Goianã).</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Faixa do Contador Comunitário de Mobilização -->
-            <div class="sheet-counter-strip">
-                <div class="sheet-counter-left">
-                    <i data-lucide="users" style="width: 15px; height: 15px; color: #34d399;"></i>
-                    <span>Já somos <strong data-petition-count>0</strong> são-roquenses mobilizados</span>
+            <!-- Faixa do Contador da Versão 2 + Histórico Preservado v1 -->
+            <div class="sheet-counter-strip" style="flex-direction: column; align-items: stretch; gap: 6px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                    <div class="sheet-counter-left">
+                        <i data-lucide="users" style="width: 15px; height: 15px; color: #34d399;"></i>
+                        <span>Versão 2 (01/12/2026): <strong data-petition-count>0</strong> adesões</span>
+                    </div>
+                    <span class="sheet-counter-goal">Meta v2: 150</span>
                 </div>
-                <span class="sheet-counter-goal">Meta: 150 assinaturas</span>
+                <div style="font-size: 11px; color: #cbd5e1; border-top: 1px solid rgba(148,163,184,0.2); padding-top: 5px;">
+                    Histórico anterior à revisão (v1): <strong data-v1-count>0</strong> adesões preservadas em registro separado.
+                </div>
             </div>
         </div>
 
@@ -162,7 +183,7 @@
         <div class="sheet-footer">
             <button type="button" class="sheet-btn-primary" id="btnSheetSign">
                 <i data-lucide="pen-tool" style="width: 17px; height: 17px; stroke-width: 2.5;"></i>
-                <span>✍️ ASSINAR MANIFESTO EM 30 SEGUNDOS</span>
+                <span>✍️ LER E APOIAR A VERSÃO 2 (01/12/2026)</span>
             </button>
             <button type="button" class="sheet-btn-secondary" id="btnSheetExplore">
                 <i data-lucide="map" style="width: 16px; height: 16px;"></i>
@@ -200,13 +221,12 @@
         </div>
     </div>
 
-    <!-- 6. Modal de Petição Pública Online ("> Crescer exige responsabilidade!") -->
+    <!-- 6. Modal de Petição Pública Online — Versão 2 (01/12/2026) -->
     <div class="modal-overlay" id="petitionModal">
         <div class="modal-card petition-modal-card">
             <div class="modal-header">
                 <div class="modal-title-wrap">
-                    <span class="modal-tag" style="color: #34d399;">PETIÇÃO PÚBLICA &amp; MANIFESTO CIDADÃO • VOTAÇÃO NA
-                        CÂMARA</span>
+                    <span class="modal-tag" style="color: #34d399;">MANIFESTO CIDADÃO • VERSÃO 2 (PUBLICADA EM 01/12/2026) • PLCs 3 E 4/2026-E</span>
                     <h2>Crescer exige responsabilidade!</h2>
                 </div>
                 <button class="modal-close-btn" id="btnClosePetitionModal" aria-label="Fechar">
@@ -215,65 +235,72 @@
             </div>
 
             <div class="modal-body">
-                <!-- Contador Real ao Vivo e Barra de Progresso -->
+                <!-- Nota de Esclarecimento obrigatória ANTES do texto e do botão de assinatura -->
+                <div class="revision-notice-box" id="petitionRevisionNotice">
+                    <div class="revision-notice-header">
+                        <span class="revision-version-badge">📋 Nota de Esclarecimento • Versão 2 (01/12/2026)</span>
+                    </div>
+                    <div>
+                        Conferimos as fontes e corrigimos quatro informações. Aqui você pode ler o que mudou e consultar o texto original. Se você já assinou, sua adesão anterior foi preservada como <em>"adesão anterior à revisão"</em>. Apoiar a versão corrigida é uma nova decisão sua — <strong>o contador da Versão 2 começa em zero</strong>.
+                    </div>
+                    <div class="revision-notice-actions">
+                        <button type="button" class="revision-pill-btn" id="btnPetitionOpenClarification">📋 Ler Nota de Esclarecimento completa</button>
+                        <a class="revision-pill-btn secondary" href="manifesto-v1.html" target="_blank" rel="noopener">📄 Consultar cópia pública da Versão 1 (v1)</a>
+                    </div>
+                </div>
+
+                <!-- Contador Real ao Vivo da Versão 2 (começando em zero) + Histórico v1 separado -->
                 <div class="petition-hero-counter">
                     <div class="petition-counter-top">
                         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                             <span class="petition-big-number" id="petitionBigCount">0</span>
                             <span
-                                style="font-size: 13px; font-weight: 800; color: #ecfdf5; margin-left: 2px;">assinaturas
-                                validadas por CPF</span>
+                                style="font-size: 13px; font-weight: 800; color: #ecfdf5; margin-left: 2px;">adesões à
+                                Versão 2 (01/12/2026)</span>
                             <span class="live-pulse-badge" title="Atualizações em tempo real ativas">
-                                <span class="pulse-dot"></span> AO VIVO
+                                <span class="pulse-dot"></span> VERSÃO 2
                             </span>
                         </div>
-                        <span class="petition-goal-label" id="petitionGoalText">Meta de Mobilização: 150
-                            assinaturas</span>
+                        <span class="petition-goal-label" id="petitionGoalText">Meta Versão 2: 150 adesões</span>
                     </div>
                     <div class="petition-progress-track">
-                        <div class="petition-progress-fill" id="petitionProgressFill" style="width: 2%;"></div>
+                        <div class="petition-progress-fill" id="petitionProgressFill" style="width: 0%;"></div>
+                    </div>
+                    <div class="v1-history-strip">
+                        <span>📁 <strong>Histórico da mobilização (v1):</strong> <strong data-v1-count>0</strong> adesões anteriores à revisão preservadas</span>
+                        <a href="manifesto-v1.html" target="_blank" rel="noopener" style="color: #fde68a; font-weight: 700; text-decoration: underline;">Ver texto v1</a>
                     </div>
                 </div>
 
-                <!-- Atalho Imediato para Ver Quem Já Assinou e os Relatos -->
+                <!-- Atalho Imediato para Ver Adesões v2 e Histórico v1 -->
                 <button type="button" class="btn-jump-signatures" id="btnJumpToSignatures"
                     style="width: 100%; padding: 11px 16px; margin-bottom: 12px; background: rgba(16, 185, 129, 0.18); border: 1.5px solid rgba(52, 211, 153, 0.5); border-radius: 12px; color: #ecfdf5; font-size: 13px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s ease;">
                     <i data-lucide="message-square-quote" style="width: 18px; height: 18px; color: #34d399;"></i>
-                    <span>Ver Quem Já Assinou e os Relatos dos Moradores (<strong data-petition-count>0</strong> subscritores) ▾</span>
+                    <span>Ver Adesões da Versão 2 (<strong data-petition-count>0</strong>) e Histórico v1 (<strong data-v1-count>0</strong>) ▾</span>
                 </button>
 
-                <!-- Síntese do Documento Público que estamos compondo -->
+                <!-- Síntese do Manifesto Revisado — Versão 2 (01/12/2026) -->
                 <div class="petition-manifesto-box">
                     <h4>
                         <i data-lucide="scale" style="width: 14px; height: 14px;"></i>
-                        Exigências e Propostas de Emendas para Blindar São Roque:
+                        Manifesto Revisado — Versão 2 (01/12/2026) • Pedidos sobre os PLCs 3 e 4/2026-E:
                     </h4>
                     <ul class="petition-ponto-list">
                         <li>
                             <span>1.</span>
-                            <span><strong>Prédios Altos Chegando PRIMEIRO:</strong> Trava legal de saneamento —
-                                garantia de água na torneira e tratamento de 100% do esgoto pela Sabesp ANTES de
-                                autorizar qualquer novo prédio (gabarito até 30m) ou condomínio adensado (apenas 47,8% do
-                                esgoto é tratado hoje — IC MPSP 0439/2025).</span>
+                            <span><strong>Água e Esgoto (Capacidade Real):</strong> Reconhecendo que o PLC 3/2026-E (p. 11) já prevê atestado de existência das redes para EIV, pedimos dados oficiais de capacidade de água e esgoto por bairro, demanda adicional e obras necessárias (no SNIS 2022 a coleta atingia 49,8% da população e na ARSESP 2020 era 71,5% ante meta de 90%), distinguindo comprovação de viabilidade (antes da aprovação) da comprovação de ligação e funcionamento (antes da ocupação).</span>
                         </li>
                         <li>
                             <span>2.</span>
-                            <span><strong>Zona Rural &amp; Chácaras Ameaçadas:</strong> Proteção e recomposição
-                                integral dos 1.670 hectares de solo rural e sítios tradicionais, com blindagem contra a
-                                cobrança compulsória de IPTU urbano abusivo sem infraestrutura.</span>
+                            <span><strong>Área Rural e Efeitos Tributários (ITR/IPTU):</strong> Diante da estimativa cidadã de -1.670,71 ha comparando 2006 com 2026, pedimos comparação oficial com o zoneamento legalmente vigente, mapa das áreas que efetivamente mudam, identificação das propriedades produtivas atingidas e esclarecimento dos efeitos sobre ITR e IPTU caso a caso (CTN, art. 32, §§ 1º e 2º; STJ, Tema 174 e Súmula 626; Fração Mínima de Parcelamento do INCRA: 20.000 m²).</span>
                         </li>
                         <li>
                             <span>3.</span>
-                            <span><strong>Fim do Spot Zoning (Privilégios Pontuais):</strong> Exigência de que
-                                alterações de zoneamento ocorram exclusivamente nas revisões formais do Plano Diretor,
-                                com critérios 100% transparentes e estudos públicos (EIV, EVA e laudo hidrológico),
-                                revogando o § 1º do art. 36 e proibindo leis avulsas sob medida.</span>
+                            <span><strong>Quatro Loteamentos (Art. 71, § 1º — PLC 4, p. 36) e Critérios Transparentes:</strong> Pedimos publicação do comparativo entre o lote mínimo pela regra geral e o que passa a valer em Planalto Verde, Parque Taxaquara, Chácaras Primavera e Patrimônio do Carmo (remetidos ao contrato padrão ou registro imobiliário), quem pode ser beneficiado pela diferença e qual razão pública justifica o tratamento, com critérios objetivos e audiências públicas antes de mudanças de zoneamento.</span>
                         </li>
                         <li>
                             <span>4.</span>
-                            <span><strong>Proteção da Vida contra Enchentes e Deslizamentos:</strong> Salvaguarda
-                                obrigatória das 22 áreas de risco alto e muito alto (CPRM), proibindo a impermeabilização
-                                excessiva a montante das encostas e várzeas de São Roque.</span>
+                            <span><strong>Áreas de Risco e Proteção à Vida:</strong> Pedimos comparação oficial entre as 22 áreas da Carta XIII municipal/IPT e os 3 setores do arquivo vetorial do SGB/CPRM (2023) — destacando o setor de risco muito alto em Paisagem Colonial/Goianã (Rua Matias de Albuquerque, trecho nº 21) — com delimitação da área de contribuição pluvial a montante, indicação das regras de proteção por trecho e apreciação da proposta local de 50% de permeabilidade mediante justificativa técnica.</span>
                         </li>
                     </ul>
                 </div>
@@ -354,29 +381,29 @@
                     <label class="petition-lgpd-label">
                         <input type="checkbox" id="petitionLgpd" checked required />
                         <span>
-                            <strong>Validade Jurídica &amp; LGPD (Lei 13.709/2018):</strong> Autorizo a inclusão da
-                            minha assinatura no Documento Público a ser protocolado na Câmara Municipal e no Ministério
-                            Público (MPSP). Meu CPF é validado pelo algoritmo Módulo-11 e convertido em <strong>Hash
-                                Criptográfico SHA-256</strong>, exibido apenas mascarado (<code>***.XXX.XXX-**</code>).
+                            <strong>Ciência da Versão 2 (01/12/2026) &amp; LGPD (Lei 13.709/2018, arts. 6º e 12):</strong>
+                            Declaro que li a Nota de Esclarecimento e apoio expressamente a <strong>Versão 2</strong> do
+                            manifesto (publicada em 01/12/2026). Minha adesão registrará data, hora e versão exata do
+                            texto. O CPF passa por conferência de dígitos (Módulo-11) e hash SHA-256; na cópia pública do
+                            documento, CPFs, códigos individuais e relatos identificáveis são omitidos.
                         </span>
                     </label>
 
                     <button type="submit" class="petition-submit-btn" id="btnSubmitPetition">
                         <i data-lucide="check-circle" style="width: 18px; height: 18px; stroke-width: 2.5;"></i>
-                        <span>ASSINAR PETIÇÃO AGORA!</span>
+                        <span>APOIAR A VERSÃO 2 (01/12/2026)</span>
                     </button>
                 </form>
 
-                <!-- Box Pós-Assinatura: Protocolo + Compartilhamento + Nova Assinatura + Documento Público -->
+                <!-- Box Pós-Assinatura: Protocolo + Compartilhamento + Nova Assinatura + Documento -->
                 <div class="petition-success-box" id="petitionSuccessBox">
                     <div
                         style="display: flex; align-items: center; gap: 8px; color: #34d399; font-weight: 900; font-size: 14px;">
                         <i data-lucide="check-circle-2" style="width: 20px; height: 20px;"></i>
-                        <span id="petitionSuccessTitle">Assinatura Validada e Somada ao Contador!</span>
+                        <span id="petitionSuccessTitle">Adesão à Versão 2 Registrada com Sucesso!</span>
                     </div>
                     <p style="font-size: 12px; color: #e2e8f0; line-height: 1.45;">
-                        Seu protocolo criptográfico foi gerado e incorporado ao Documento Público. Compartilhe agora nos
-                        grupos do seu bairro antes da votação:
+                        Sua adesão foi registrada com data, hora e vinculação expressa à <strong>Versão 2 (01/12/2026)</strong>. Compartilhe a versão revisada com seu bairro:
                     </p>
                     <div class="petition-receipt-code" id="petitionReceiptDetails"></div>
 
@@ -391,27 +418,35 @@
                         </button>
                         <button type="button" class="share-btn new-sig" id="btnSignAnotherCpf">
                             <i data-lucide="user-plus" style="width: 15px; height: 15px;"></i>
-                            <span>➕ Coletar Assinatura de Familiar / Vizinho neste Aparelho</span>
+                            <span>➕ Registrar Apoio de Familiar / Vizinho neste Aparelho</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Botão de Documento Público Oficial posicionado ACIMA do Caderno de Assinaturas -->
+                <!-- Botão do Documento Revisado (Versão 2 + Nota de Esclarecimento) -->
                 <button type="button" class="share-btn public-doc standalone" id="btnOpenPublicDoc">
                     <i data-lucide="file-check-2" style="width: 16px; height: 16px; color: #34d399;"></i>
-                    <span>📄 Ver / Baixar Documento Público Oficial (Câmara &amp; MPSP)</span>
+                    <span>📄 Ver / Imprimir Manifesto Versão 2 + Nota de Esclarecimento</span>
                 </button>
 
-                <!-- Caderno de Assinaturas Validadas (Auditoria SHA-256) -->
+                <!-- Caderno de Adesões separado entre Versão 2 e Histórico v1 -->
                 <div class="recent-signatures-box" id="signaturesBox">
                     <div class="recent-signatures-title" id="signaturesTitleToggle">
                         <div style="display: flex; align-items: center; gap: 7px;">
                             <i data-lucide="chevron-right" class="signatures-chevron" id="signaturesChevron" style="width: 14px; height: 14px; transform: rotate(90deg);"></i>
-                            <span>Caderno de Assinaturas Validadas (Auditoria SHA-256)</span>
+                            <span>Registro de Adesões (Versão 2 &amp; Histórico v1)</span>
                             <span class="recent-signatures-hint" id="signaturesCountHint">Recolher ▴</span>
                         </div>
                     </div>
                     <div id="signaturesCollapsibleContent" style="display: flex; flex-direction: column; gap: 7px;">
+                        <div class="sig-version-tabs" id="sigVersionTabs">
+                            <button type="button" class="sig-version-tab active" data-sig-tab="v2" id="tabSigV2">
+                                ✅ Versão 2 — 01/12/2026 (<span data-petition-count>0</span>)
+                            </button>
+                            <button type="button" class="sig-version-tab" data-sig-tab="v1" id="tabSigV1">
+                                📁 Histórico v1 — Anteriores à revisão (<span data-v1-count>0</span>)
+                            </button>
+                        </div>
                         <input type="text" id="sigSearchInput" placeholder="🔍 Filtrar por nome, bairro ou protocolo..." class="sig-search-input" />
                         <div id="recentSignaturesList"></div>
                     </div>
@@ -422,21 +457,20 @@
                 <button type="button" class="share-btn public-doc" id="btnFooterPublicDoc"
                     style="width: auto; padding: 8px 14px; font-size: 11.5px;">
                     <i data-lucide="file-text" style="width: 14px; height: 14px; color: #34d399;"></i>
-                    <span>Abrir Documento Público Completo</span>
+                    <span>Abrir Documento (Versão 2)</span>
                 </button>
                 <button type="button" class="modal-btn-action" id="btnBackToMapFromPetition">Voltar ao Mapa</button>
             </div>
         </div>
     </div>
 
-    <!-- 7. Modal de Visualização e Impressão Direta do Documento Público Oficial (Sem depender de pop-up externo) -->
+    <!-- 7. Modal de Visualização e Impressão do Manifesto Revisado (Versão 2 + Nota de Esclarecimento) -->
     <div class="modal-overlay" id="publicDocModal">
         <div class="modal-card public-doc-modal-card">
             <div class="modal-header">
                 <div class="modal-title-wrap">
-                    <span class="modal-tag" style="color: #34d399;">INSTRUMENTO PÚBLICO DE REPRESENTAÇÃO CIDADÃ (ART.
-                        5º, XXXIV, CF/88)</span>
-                    <h2>Documento Público • Crescer Exige Responsabilidade!</h2>
+                    <span class="modal-tag" style="color: #34d399;">MANIFESTO CIDADÃO • VERSÃO 2 (01/12/2026) • DIREITO DE PETIÇÃO (ART. 5º, XXXIV, CF/88)</span>
+                    <h2>Manifesto Revisado (v2) &amp; Nota de Esclarecimento</h2>
                 </div>
                 <button class="modal-close-btn" id="btnClosePublicDocModal" aria-label="Fechar">
                     <i data-lucide="x" style="width: 18px; height: 18px;"></i>
@@ -448,10 +482,56 @@
                     <button type="button" class="petition-submit-btn" id="btnPrintPublicDoc"
                         style="padding: 9px 14px; font-size: 12px;">
                         <i data-lucide="printer" style="width: 15px; height: 15px;"></i>
-                        <span>Imprimir / Salvar em PDF</span>
+                        <span>Imprimir / Salvar em PDF (Cópia Pública)</span>
                     </button>
+                    <a class="revision-pill-btn secondary" href="manifesto-v1.html" target="_blank" rel="noopener" style="padding: 9px 14px; font-size: 12px;">
+                        📄 Ver Arquivo Original (v1)
+                    </a>
                 </div>
                 <button type="button" class="modal-btn-action" id="btnClosePublicDocFooter">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7.1. Modal da Nota de Esclarecimento Completa -->
+    <div class="modal-overlay" id="clarificationModal">
+        <div class="modal-card info-modal-card">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <span class="modal-tag" style="color: #fde68a;">TRANSPARÊNCIA DOCUMENTAL • REVISÃO DE 01/12/2026</span>
+                    <h2>Nota de Esclarecimento — O que mudou para a Versão 2</h2>
+                </div>
+                <button class="modal-close-btn" id="btnCloseClarificationModal" aria-label="Fechar">
+                    <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+                </button>
+            </div>
+            <div class="modal-body" style="gap: 14px;">
+                <p style="font-size: 13px; color: #fef3c7; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(251, 191, 36, 0.45); padding: 12px 14px; border-radius: 10px; line-height: 1.55; margin: 0;">
+                    Conferimos as fontes antes do protocolo e identificamos quatro pontos que precisavam de correção nos PLCs nº 3/2026-E (protocolo 9181/2026) e nº 4/2026-E (protocolo 9182/2026). <strong>As adesões anteriores à revisão foram preservadas em histórico separado e continuam vinculadas apenas ao texto original (Versão 1).</strong> O contador da <strong>Versão 2 (01/12/2026)</strong> começa em zero, e cada nova adesão registra data e versão exata.
+                </p>
+
+                <div class="clarification-list">
+                    <div class="clarification-item">
+                        <strong>1. Água e esgoto:</strong> O procedimento MPSP nº 0439.0000192/2025 trata de patrimônio público/enriquecimento ilícito (DOESP 03/07/2025, p. 44) e foi retirado como fundamento do percentual de 47,8%, que não pôde ser confirmado. Nos dados verificados do acervo, o SNIS (2022) aponta 49,8% da população com coleta e a ARSESP (2020) aponta 71,5% ante meta de 90%. O PLC 3/2026-E (p. 11) já prevê atestado de existência das redes para Estudo de Impacto de Vizinhança, mas a existência de tubulação não informa a capacidade de atendimento. Pedimos dados de capacidade por bairro, demanda adicional e obras necessárias, distinguindo viabilidade (antes da aprovação) de ligação/funcionamento (antes da ocupação).
+                    </div>
+                    <div class="clarification-item">
+                        <strong>2. Área rural e impostos (ITR / IPTU):</strong> Os 1.670,71 hectares são a estimativa do estudo cidadão comparando o mapa de 2006 com a proposta de 2026. Pedimos a comparação oficial com o zoneamento legalmente vigente (incluindo alterações posteriores a 2006), o mapa das áreas que efetivamente mudam e a identificação das propriedades produtivas atingidas. Retiramos a referência incorreta a "três melhoramentos" no CTN (o art. 32, § 1º menciona dois e prevê outra hipótese no § 2º; além disso, exploração rural comprovada pode manter incidência de ITR mesmo em zona urbana — STJ, Tema 174 e Súmula 626). Os 20.000 m² correspondem à Fração Mínima de Parcelamento registrada pelo INCRA para São Roque.
+                    </div>
+                    <div class="clarification-item">
+                        <strong>3. Quatro loteamentos (art. 71, § 1º):</strong> Corrigimos a indicação do art. 36 para o <strong>art. 71, § 1º da LC 40/2006 na redação proposta pelo PLC 4/2026-E (página 36)</strong>, que remete o tamanho mínimo dos lotes de Planalto Verde, Parque Taxaquara, Chácaras Primavera e Patrimônio do Carmo ao contrato padrão ou ao registro imobiliário. O texto legal e o índice calculado pelo site (ISZ), sozinhos, não demonstram favorecimento nem que os quatro loteamentos estejam integralmente na APA, mas justificam pedir o comparativo entre a regra geral e a específica, quem se beneficia da diferença e qual razão pública a fundamenta.
+                    </div>
+                    <div class="clarification-item">
+                        <strong>4. Áreas de risco e permeabilidade:</strong> Separamos as bases: a Carta XIII municipal/IPT apresenta 22 áreas, enquanto o arquivo vetorial do SGB/CPRM (2023) examinado contém 3 setores — destacando o setor de risco muito alto por movimento de massa em Paisagem Colonial/Goianã (Rua Matias de Albuquerque, trecho nº 21). Esclarecemos que os 50% de permeabilidade constam como proposta local do manifesto, pois a Lei Federal nº 12.608/2012 não fixa esse percentual. Pedimos comparação dos mapas, delimitação da área de contribuição pluvial a montante e indicação das medidas de proteção por trecho.
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <a class="revision-pill-btn secondary" href="manifesto-v1.html" target="_blank" rel="noopener">📄 Consultar cópia pública do texto original (v1)</a>
+                    <button type="button" class="revision-pill-btn" id="btnClarificationGoToSign">✍️ Ler e apoiar a Versão 2 (01/12/2026)</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn-action" id="btnModalCloseClarification">Fechar</button>
             </div>
         </div>
     </div>
@@ -482,71 +562,56 @@
                 </div>
                 <div class="doc-list">
                     <div class="doc-card">
-                        <div class="doc-card-title">Minuta de Atualização das Leis Complementares nº 39 e nº 40/2006
-                            (Outubro/2026)</div>
-                        <div class="doc-card-desc">Protocolada na Câmara Municipal de São Roque. Define os novos
-                            perímetros urbanos, zonas de expansão e índices urbanísticos.</div>
+                        <div class="doc-card-title">PLCs nº 3/2026-E (protocolo 9181/2026) e nº 4/2026-E (protocolo 9182/2026)</div>
+                        <div class="doc-card-desc">Propostas protocoladas na Câmara Municipal de São Roque alterando as Leis Complementares nº 39/2006 e nº 40/2006 (incluindo o art. 71, § 1º, p. 36 do PLC 4, e exigência de atestado de existência de redes para EIV na p. 11 do PLC 3).</div>
                     </div>
                     <div class="doc-card">
-                        <div class="doc-card-title">Mapeamento de Riscos Geológicos SGB/CPRM (2023)</div>
-                        <div class="doc-card-desc">Cadastro Nacional de Riscos em Encostas e Planícies de Inundação.
-                            Identifica 22 setores críticos de risco alto (R3) e muito alto (R4) em São Roque.</div>
+                        <div class="doc-card-title">Áreas de Risco: Carta XIII Municipal / IPT (22 áreas) &amp; SGB/CPRM (2023)</div>
+                        <div class="doc-card-desc">Bases distintas mantidas separadas: a Carta XIII municipal/IPT lista 22 áreas prioritárias (sem R4 naquele recorte); o arquivo vetorial do SGB/CPRM (2023) examinado contém 3 setores, incluindo risco muito alto na Rua Matias de Albuquerque, Paisagem Colonial/Goianã (estimativa de 46 imóveis e 230 pessoas).</div>
                     </div>
                     <div class="doc-card">
-                        <div class="doc-card-title">Plano Diretor Ambiental de São Roque - PDA (2019)</div>
-                        <div class="doc-card-desc">15 pranchas temáticas em escala 1:25.000, inventário florestal e
-                            restrições da APA da Bacia do Rio Itupararanga.</div>
+                        <div class="doc-card-title">Plano Diretor Ambiental (PDA 2019) &amp; Lei Estadual nº 11.579/2003</div>
+                        <div class="doc-card-desc">Bases ambientais e proteção da APA da Bacia do Rio Itupararanga (alterando a Lei nº 10.100/1998 quanto à qualidade e quantidade de água).</div>
                     </div>
                     <div class="doc-card">
-                        <div class="doc-card-title">Relatórios de Saneamento e Esgotamento ARSESP / SNIS &amp; Sabesp
-                            (2024)</div>
-                        <div class="doc-card-desc">Diagnóstico de infraestrutura hídrica: São Roque coleta e trata
-                            apenas ~47,8% do esgoto gerado.</div>
+                        <div class="doc-card-title">Saneamento: SNIS (2022) &amp; Relatório ARSESP (2020)</div>
+                        <div class="doc-card-desc">Indicadores históricos verificados: no SNIS (2022), 39.581 de 79.484 habitantes (49,8%) contavam com coleta de esgoto; no relatório ARSESP (2020, p. 6), a cobertura de coleta era de 71,5% frente à meta contratual de 90%. Retiradas as citações ao IC MPSP 0439.0000192/2025 e ao percentual de 47,8%.</div>
                     </div>
                     <div class="doc-card">
-                        <div class="doc-card-title">Jurisprudência TJ-SP (ADIN 2048131-35.2024) &amp; Inquéritos Civis
-                            MPSP</div>
-                        <div class="doc-card-desc">Precedente vinculante de inconstitucionalidade por desafetação
-                            irregular de áreas verdes (LC 125/2022) e Inquérito Civil 0439.0000192/2025.</div>
+                        <div class="doc-card-title">Marco Tributário, Fundiário e LGPD</div>
+                        <div class="doc-card-desc">CTN art. 32 (§§ 1º e 2º), STJ Tema 174 e Súmula 626 (ITR vs. IPTU), Fração Mínima de Parcelamento do INCRA (20.000 m²), Lei Federal nº 12.608/2012 (Defesa Civil) e LGPD (Lei nº 13.709/2018, arts. 6º e 12).</div>
                     </div>
                 </div>
 
                 <div class="info-section-title">
                     <i data-lucide="calculator" style="width: 15px; height: 15px; color: #10b981;"></i>
-                    Fórmulas Matemáticas &amp; Modelagem Científica
+                    Fórmulas Matemáticas &amp; Ressalvas Metodológicas (Versão 2 • 01/12/2026)
                 </div>
 
                 <div class="formula-card">
-                    <div style="font-weight: 700; font-size: 12px; color: #93c5fd;">1. Variação Territorial e
-                        Desruralização Líquida</div>
+                    <div style="font-weight: 700; font-size: 12px; color: #93c5fd;">1. Variação Territorial Comparada (2006 vs. Proposta 2026)</div>
                     <div class="formula-math">ΔÁrea[z] = Área_Proposta[z] - Área_2006[z]
                         Taxa_Variação[z] = (ΔÁrea[z] / Área_2006[z]) * 100</div>
                     <div class="formula-desc">
-                        Calculado em projeção oficial <strong>SIRGAS 2000 / UTM zone 23S (EPSG:31983)</strong> via
-                        DuckDB Spatial. Evidenciou a perda líquida de <strong>1.670,71 hectares</strong> de Zona Rural
-                        (-12,7%).
+                        Calculado em <strong>SIRGAS 2000 / UTM 23S (EPSG:31983)</strong>. Apontou diferença estimada de <strong>-1.670,71 hectares</strong> na Zona Rural (-12,7%) frente ao mapa de 2006. Para mensurar a alteração efetiva na votação, é necessária comparação oficial com o zoneamento legalmente vigente (incluindo leis posteriores a 2006).
                     </div>
                 </div>
 
                 <div class="formula-card">
-                    <div style="font-weight: 700; font-size: 12px; color: #f87171;">2. Índice Sintético de Spot Zoning
-                        (ISZ)</div>
+                    <div style="font-weight: 700; font-size: 12px; color: #f87171;">2. Índice Sintético de Contraste com o Entorno (ISZ)</div>
                     <div class="formula-math">ISZ = [ 0.25 * I_ilha + 0.30 * I_gradiente + 0.25 * I_monopólio + 0.20 *
                         I_casuísmo ] * 100</div>
                     <div class="formula-desc">
-                        Quantifica anomalias urbanísticas onde um enclave recebe regras excepcionais destoantes de toda
-                        a vizinhança.
+                        Quantifica contrastes de gabarito e taxa de ocupação em relação ao entorno. <strong>Ressalva:</strong> o índice, sozinho, não demonstra favorecimento — serve como indicador para solicitar critérios objetivos e justificativa técnica pública.
                     </div>
                 </div>
 
                 <div class="formula-card">
-                    <div style="font-weight: 700; font-size: 12px; color: #34d399;">3. Validação Matemática de CPF
-                        (Módulo-11) e Integridade SHA-256</div>
+                    <div style="font-weight: 700; font-size: 12px; color: #34d399;">3. Conferência de Dígitos do CPF (Módulo-11), Hash SHA-256 e Versionamento</div>
                     <div class="formula-math">D_1 = 11 - (Σ_{i=1}^9 CPF[i] * (11 - i) mod 11)
                         Hash_Assinatura = SHA256("SRQ_PD_2026_SALT::" || CPF_Limpo)</div>
                     <div class="formula-desc">
-                        Garante que apenas CPFs matematicamente válidos assinem uma única vez, gerando prova
-                        criptográfica auditável sem expor os dígitos brutos do cidadão (conformidade com a LGPD).
+                        A conferência de dígitos verifica apenas a validade matemática do número (não comprova identidade sozinha). Cada nova adesão à Versão 2 registra data, hora e versão exata do texto apresentado. Na cópia pública do documento, dados pessoais identificáveis são omitidos (LGPD, arts. 6º e 12).
                     </div>
                 </div>
             </div>
@@ -558,14 +623,14 @@
     </div>
 
     <!-- Bundle Geoespacial e Módulos JavaScript Desacoplados -->
-    <script src="data/data_bundle.js?v=20261123_verified"></script>
-    <script src="js/config.js?v=20261123_verified"></script>
-    <script src="js/state.js?v=20261123_verified"></script>
-    <script src="js/map.js?v=20261123_verified"></script>
-    <script src="js/diagnostics.js?v=20261123_verified"></script>
-    <script src="js/search.js?v=20261123_verified"></script>
-    <script src="js/petition.js?v=20261123_printmasklgpd"></script>
-    <script src="js/main.js?v=20261123_verified"></script>
+    <script src="data/data_bundle.js?v=20261201_v2"></script>
+    <script src="js/config.js?v=20261201_v2"></script>
+    <script src="js/state.js?v=20261201_v2"></script>
+    <script src="js/map.js?v=20261201_v2"></script>
+    <script src="js/diagnostics.js?v=20261201_v2"></script>
+    <script src="js/search.js?v=20261201_v2"></script>
+    <script src="js/petition.js?v=20261201_v2"></script>
+    <script src="js/main.js?v=20261201_v2"></script>
 </body>
 
 </html>

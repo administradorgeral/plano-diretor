@@ -63,6 +63,46 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Modal da Nota de Esclarecimento (Revisão Documental • Versão 2 • 01/12/2026)
+    const clarificationModal = document.getElementById('clarificationModal');
+    const openClarificationModal = () => {
+        if (clarificationModal) {
+            clarificationModal.classList.add('visible');
+            lucide.createIcons();
+        }
+    };
+    const closeClarificationModal = () => {
+        if (clarificationModal) clarificationModal.classList.remove('visible');
+    };
+
+    const btnTopClarification = document.getElementById('btnTopClarification');
+    const btnSheetOpenClarification = document.getElementById('btnSheetOpenClarification');
+    const btnPetitionOpenClarification = document.getElementById('btnPetitionOpenClarification');
+    const btnCloseClarificationModal = document.getElementById('btnCloseClarificationModal');
+    const btnModalCloseClarification = document.getElementById('btnModalCloseClarification');
+    const btnClarificationGoToSign = document.getElementById('btnClarificationGoToSign');
+
+    if (btnTopClarification) btnTopClarification.addEventListener('click', openClarificationModal);
+    if (btnSheetOpenClarification) btnSheetOpenClarification.addEventListener('click', openClarificationModal);
+    if (btnPetitionOpenClarification) btnPetitionOpenClarification.addEventListener('click', openClarificationModal);
+    if (btnCloseClarificationModal) btnCloseClarificationModal.addEventListener('click', closeClarificationModal);
+    if (btnModalCloseClarification) btnModalCloseClarification.addEventListener('click', closeClarificationModal);
+    if (clarificationModal) {
+        clarificationModal.addEventListener('click', (e) => {
+            if (e.target === clarificationModal) closeClarificationModal();
+        });
+    }
+    if (btnClarificationGoToSign) {
+        btnClarificationGoToSign.addEventListener('click', () => {
+            closeClarificationModal();
+            if (window.AppWelcomeSheet) window.AppWelcomeSheet.hide();
+            if (window.AppPetition) window.AppPetition.openModal();
+        });
+    }
+    if (window.location.hash === '#nota-esclarecimento') {
+        openClarificationModal();
+    }
+
     // Reenquadrar Mapa
     document.getElementById('btnRecenter').addEventListener('click', () => AppMap.recenter());
 

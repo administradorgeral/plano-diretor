@@ -1,6 +1,7 @@
 /* ==========================================================================
-   4. DIAGNOSTICS.JS — Modal-Card Unificado de Impacto Negativo (Sem info-card)
-      Contempla dados reais das Minutas LCs 39 e 40/2026, CPRM, Sabesp e TJ-SP
+   4. DIAGNOSTICS.JS — Modal-Card Unificado de Análise Territorial (Versão 2 • 01/12/2026)
+      Alinhado à conferência documental dos PLCs 3 e 4/2026-E, SGB/CPRM, Carta XIII,
+      SNIS (2022), ARSESP (2020), CTN art. 32 e Lei Federal nº 12.608/2012.
    ========================================================================== */
 
 window.AppDiagnostics = {
@@ -55,26 +56,26 @@ window.AppDiagnostics = {
     openPointModal: function (props, categoryLabel, lat, lng) {
         const dossierDetails = {
             'CASO_01': {
-                lei: 'Minuta LC 40/2026 (Anexo I) & LC 66/2012 (ZUCAer)',
-                negativo: 'Libera prédios de 10 andares (30m em gleba / até 100m em lote) e 60% de impermeabilização para o complexo privado de 520 ha (JHSF), enquanto proprietários e sítios vizinhos num raio de 10 km sofrem restrição severa de altura pelo cone aeronáutico (PBZPA/DECEA). O complexo não possui rede coletora pública de esgoto da Sabesp.'
+                lei: 'PLC 4/2026-E (Anexo I), LC 65/2012 (art. 2º e art. 29) & LC 66/2012 (ZUCAer)',
+                negativo: 'O gabarito de 100 m para Ocupação Estratégica e Desenvolvimento Econômico lindeiros à Rodovia Castello Branco já constava na LC 65/2012. Antes de votar os PLCs 3 e 4/2026-E, é essencial delimitar quais imóveis já tinham essa regra e quais passariam a tê-la na revisão, além de comprovar a capacidade real de abastecimento de água e esgotamento sanitário para a demanda projetada.'
             },
             'CASO_02': {
-                lei: 'Minuta LC 40/2026, Art. 36, § 1º (Pág. 36) & Lei Estadual 11.579/2003',
-                negativo: 'Cria exceção nominal para 4 loteamentos fechados ("Planalto Verde", "Parque Taxaquara", "Chácaras Primavera" e "Patrimônio do Carmo") determinando que o contrato privado de cartório prevaleça sobre a lei ambiental do município dentro da APA de Itupararanga e mananciais do Rio Sorocamirim, ao lado do Quilombo do Carmo.'
+                lei: 'PLC 4/2026-E, Art. 71, § 1º (pág. 36, alterando a LC 40/2006) & Lei Estadual 11.579/2003',
+                negativo: 'O art. 71, § 1º (p. 36 do PLC 4/2026-E) remete o tamanho mínimo dos lotes de quatro loteamentos ("Planalto Verde", "Parque Taxaquara", "Chácaras Primavera" e "Patrimônio do Carmo") ao contrato padrão ou ao registro imobiliário. O dispositivo e o índice do site, sozinhos, não comprovam favorecimento nem que os quatro loteamentos estejam integralmente na APA, mas justificam pedir quadro comparativo entre a regra geral e a específica, quem se beneficia da diferença e qual razão pública a fundamenta.'
             },
             'CASO_03': {
-                lei: 'Sugestão nº 57 (Devolutiva DPMA) & Instrução INCRA 17-b',
-                negativo: 'Elimina 1.670,71 hectares de Zona Rural (-12,7%), convertendo áreas agrícolas como a Estrada do Candor (108.000 m² convertidos a pedido do setor imobiliário) em zona urbana de média densidade. Força pequenos produtores e chacareiros a pagar IPTU urbano muito mais caro sem rede de água ou esgoto.'
+                lei: 'Estudo Cidadão (2006 vs. 2026), Consolidação Municipal (p. 89), CTN art. 32, STJ Tema 174 / Súmula 626 & INCRA (FMP 20.000 m²)',
+                negativo: 'A comparação cidadã entre o mapa de 2006 e a proposta de 2026 aponta redução estimada de 1.670,71 ha na zona rural (-12,7%). Para saber quanto a votação altera de fato, é preciso comparar a proposta com o zoneamento legalmente vigente (incluindo leis posteriores a 2006), mapear propriedades produtivas atingidas e esclarecer os efeitos tributários caso a caso — pois a incidência de IPTU ou ITR depende do CTN (art. 32, §§ 1º e 2º) e da comprovação de exploração rural (STJ Tema 174 e Súmula 626). Em São Roque, 20.000 m² correspondem à Fração Mínima de Parcelamento registrada pelo INCRA.'
             },
             'CASO_04': {
-                lei: 'Inquérito Civil MPSP nº 0439.0000192/2025 & ADIN TJ-SP nº 2048131-35.2024',
-                negativo: 'Na Consulta Pública oficial (74 páginas), pedidos de expansão imobiliária foram acolhidos de imediato, enquanto alertas formais do Conselho Municipal de Meio Ambiente (COMDEMA) sobre colapso hídrico e sobreposição ao PDA 2019 foram postergados. A cidade trata apenas 47,8% do esgoto (SNIS/ARSESP).'
+                lei: 'PLC 3/2026-E (pág. 11), SNIS (2022) & Relatório ARSESP (2020)',
+                negativo: 'Os dados históricos oficiais mostram defasagem no saneamento: no SNIS 2022, 39.581 de 79.484 pessoas (49,8%) contavam com coleta de esgoto; no relatório da ARSESP (2020), a cobertura com coleta era de 71,5% frente à meta contratual de 90%. O PLC 3/2026-E (p. 11) já exige atestado de existência das redes e diretrizes da concessionária para Estudo de Impacto de Vizinhança, mas a existência de tubulação na rua não informa quanta demanda adicional a rede suporta. Pedimos dados de capacidade por bairro e obras necessárias.'
             }
         };
 
         const extraInfo = dossierDetails[props.id] || {
-            lei: 'Mapeamento Oficial SGB/CPRM (2023) & Minuta LC 40/2026',
-            negativo: props.resumo || 'Área crítica exposta a impacto severo de adensamento, drenagem insuficiente ou risco geológico.'
+            lei: 'Carta XIII Municipal / IPT (22 áreas) & Levantamento SGB/CPRM (2023 — 3 setores vetoriais)',
+            negativo: props.resumo || 'Área que exige verificação cartográfica e medidas expressas de proteção antes da votação dos PLCs 3 e 4/2026-E.'
         };
 
         const leadBoxHtml = `
@@ -155,10 +156,10 @@ window.AppDiagnostics = {
             headerTag = customTag.toUpperCase();
             headerColor = '#ef4444';
         } else if (isSpotZoning) {
-            headerTag = `AUDITORIA DE PRIVILÉGIOS • SPOT ZONING DETECTADO (${spotNivel.toUpperCase()} • ${spotScore}/100)`;
+            headerTag = `CONTRASTE URBANÍSTICO (ISZ) • ${spotNivel.toUpperCase()} (${spotScore}/100) • REQUER JUSTIFICATIVA`;
             headerColor = '#f87171';
         } else {
-            headerTag = `AUDITORIA CIENTÍFICA • ZONEAMENTO REGULAR (ISZ: ${spotScore}/100 • PADRÃO HARMÔNICO)`;
+            headerTag = `ANÁLISE TERRITORIAL • PADRÃO REGULAR (ISZ: ${spotScore}/100)`;
             headerColor = '#38bdf8';
         }
 
@@ -170,7 +171,7 @@ window.AppDiagnostics = {
 
         document.getElementById('modalStreetTitle').textContent = bairro && !bairro.includes('hectares') ? `${name} • ${bairro}` : name;
         document.getElementById('modalStreetMeta').innerHTML = `
-            <span>Hoje (2006): <strong style="color:#cbd5e1;">${z06Name}</strong></span>
+            <span>Referência (2006): <strong style="color:#cbd5e1;">${z06Name}</strong></span>
             <span style="color:#64748b;">→</span>
             <span>Proposta (2026): <strong style="color:#38bdf8;">${z26Name}</strong></span>
             ${areaHa ? `<span style="color:#64748b;">•</span> <span>${Math.round(areaHa).toLocaleString('pt-BR')} ha</span>` : ''}
@@ -179,17 +180,17 @@ window.AppDiagnostics = {
         // Síntese da Zona no Topo do Modal
         let leadImpactHtml = customLeadBoxHtml || '';
         if (!leadImpactHtml) {
-            let leadSummary = 'A proposta altera os parâmetros urbanísticos da região sem estudo prévio de capacidade viária e de esgotamento sanitário.';
+            let leadSummary = 'A proposta altera parâmetros urbanísticos frente ao mapa-base de 2006. Pedimos dados de capacidade de infraestrutura e comparativo com o zoneamento legalmente vigente.';
             if (n26.includes('rural') || n06.includes('rural')) {
-                leadSummary = '<strong>Área Rural em Transição:</strong> Sítios e áreas verdes são convertidos em zona de expansão urbana, gerando pressão imobiliária e substituição do imposto rural (ITR) por IPTU.';
+                leadSummary = '<strong>Área Rural em Análise (2006 vs. 2026):</strong> É necessário comparar a proposta com o zoneamento legalmente vigente, identificar propriedades produtivas atingidas e esclarecer eventuais efeitos sobre ITR e IPTU caso a caso.';
             } else if (n26.includes('turístic') || n26.includes('turistico')) {
-                leadSummary = '<strong>Zona de Interesse Turístico:</strong> Avança sobre fragmentos de vegetação e nascentes, liberando prédios de até 18 metros onde não há rede pública de esgoto.';
+                leadSummary = '<strong>Zona de Interesse Turístico:</strong> Prevê gabarito de até 18 metros em áreas com fragmentos de vegetação e nascentes; pedimos comprovação prévia de capacidade de água, esgoto e drenagem.';
             } else if (n26.includes('média') || n26.includes('media')) {
-                leadSummary = '<strong>Zona de Média Densidade:</strong> A área permitida para prédios dobrou de tamanho, autorizando até 21 metros de altura (7 andares) e cobrindo até 70% do lote com concreto.';
+                leadSummary = '<strong>Zona de Média Densidade:</strong> Permite gabarito de até 21 metros (7 andares) e taxa de ocupação de até 70%; pedimos demonstração de capacidade das redes de água, esgoto e drenagem por bairro.';
             } else if (n26.includes('estratégica') || n26.includes('zucaer') || n26.includes('desenvolvimento econômico')) {
-                leadSummary = '<strong>Zona Estratégica:</strong> Concentra direitos de construção elevados (gabarito até 30m ou 100m) em grandes glebas corporativas, contrastando com as restrições do entorno.';
+                leadSummary = '<strong>Zona Estratégica:</strong> Prevê parâmetros elevados (como gabarito até 30 m ou 100 m, regra que em trechos da Castello Branco já constava na LC 65/2012). Pedimos delimitar o que muda na revisão e os estudos de suporte.';
             } else if (n26.includes('manancial') || n26.includes('zupa')) {
-                leadSummary = '<strong>Proteção de Mananciais:</strong> Bacia hídrica essencial para a água potável do município, sujeita a adensamento e exceções para condomínios fechados.';
+                leadSummary = '<strong>Proteção de Mananciais:</strong> Bacia relevante para o abastecimento municipal; pedimos transparência sobre os critérios aplicados a loteamentos (art. 71, § 1º do PLC 4/2026-E) e capacidade de saneamento.';
             }
 
             leadImpactHtml = `
@@ -197,7 +198,7 @@ window.AppDiagnostics = {
                     <div class="clean-lead-header">
                         <span class="clean-lead-title">
                             <i data-lucide="compass" style="width: 15px; height: 15px; color: #38bdf8;"></i>
-                            Diagnóstico científico da região
+                            Diagnóstico territorial (Versão 2 • 01/12/2026)
                         </span>
                     </div>
                     <div class="clean-lead-text">${leadSummary}</div>
@@ -207,11 +208,11 @@ window.AppDiagnostics = {
                             <strong>${spec26.gabarito}</strong>
                         </div>
                         <div class="clean-metric-item">
-                            <span>Concreto no Lote (TO)</span>
+                            <span>Taxa de Ocupação (2026)</span>
                             <strong>Até ${spec26.to}</strong>
                         </div>
                         <div class="clean-metric-item">
-                            <span>Regra Atual (2006)</span>
+                            <span>Referência (2006)</span>
                             <strong>${spec06.gabarito}</strong>
                         </div>
                     </div>
@@ -219,21 +220,21 @@ window.AppDiagnostics = {
             `;
         }
 
-        // Auditoria de Privilégios (Spot Zoning): Sempre visível e informativo (nunca gera vácuo)
+        // Indicador de Contraste Urbanístico (ISZ) — com ressalva metodológica explícita
         let spotZoningBox = '';
         if (isSpotZoning) {
             spotZoningBox = `
             <div class="clean-spot-callout critico">
                 <div class="clean-spot-title">
                     <i data-lucide="alert-triangle" style="width: 14px; height: 14px; color: #ef4444;"></i>
-                    <span>Auditoria de Privilégios: Spot Zoning Detectado • ${spotNivel} (${spotScore}/100)</span>
+                    <span>Indicador de Contraste com o Entorno (ISZ) • ${spotNivel} (${spotScore}/100)</span>
                 </div>
                 <div class="clean-spot-body">
-                    <strong>Diagnóstico científico:</strong> ${spotDiag}
+                    <strong>Leitura técnica:</strong> ${spotDiag} <em>Nota metodológica: este índice mede contraste geométrico e de parâmetros frente ao entorno; sozinho, não demonstra favorecimento, mas aponta áreas que merecem justificativa pública antes do voto.</em>
                     <div class="clean-spot-badges">
                         <span class="spot-pill">Ilhamento: <strong>${spotIlha}% dissimilar</strong></span>
                         <span class="spot-pill">Salto de Gabarito: <strong>+${spotDelta}m sobre vizinhos</strong></span>
-                        <span class="spot-pill">Ocupação do Solo: <strong>+${spotDeltaTo}% de concreto</strong></span>
+                        <span class="spot-pill">Ocupação do Solo: <strong>+${spotDeltaTo}% de ocupação</strong></span>
                     </div>
                 </div>
             </div>`;
@@ -242,31 +243,31 @@ window.AppDiagnostics = {
             <div class="clean-spot-callout regular">
                 <div class="clean-spot-title">
                     <i data-lucide="shield-check" style="width: 14px; height: 14px; color: #10b981;"></i>
-                    <span>Auditoria de Privilégios: Padrão Harmônico / Regular (Score ISZ: ${spotScore}/100)</span>
+                    <span>Indicador de Contraste com o Entorno (ISZ): Padrão Regular (${spotScore}/100)</span>
                 </div>
                 <div class="clean-spot-body">
-                    <strong>Diagnóstico científico:</strong> Esta zona não apresenta privilégios anômalos de spot zoning. Os parâmetros urbanísticos mantêm continuidade morfológica com as áreas vizinhas, sem saltos pontuais de gabarito feitos sob medida.
+                    <strong>Leitura técnica:</strong> Os parâmetros desta zona mantêm continuidade morfológica com as áreas vizinhas no modelo comparativo (2006 vs. 2026).
                 </div>
             </div>`;
         }
 
-        // Textos simples e diretos para o dia a dia do cidadão
+        // Textos revisados e juridicamente precisos (Versão 2 • 01/12/2026)
         const isRuralTransition = n06.includes('rural') && !n26.includes('rural');
         const d1Text = isRuralTransition
-            ? 'Sítios e chácaras perdem o enquadramento rural (ITR) e passam a receber carnê de IPTU urbano, aumentando impostos anuais sem garantia de saneamento e asfalto.'
-            : 'O aumento do potencial de construção valoriza o terreno para novos prédios, refletindo em reajuste na cobrança de IPTU.';
+            ? 'A eventual mudança entre ITR e IPTU depende da legislação (CTN, art. 32, §§ 1º e 2º) e da situação de cada imóvel — a exploração rural comprovada pode manter a incidência de ITR mesmo em zona urbana (STJ, Tema 174 e Súmula 626). Pedimos esclarecimento oficial dos efeitos tributários e das áreas produtivas atingidas.'
+            : 'Alterações de potencial construtivo podem influenciar a valorização imobiliária e a base tributária; pedimos transparência sobre os impactos locais antes da votação.';
 
         const isSaneamentoCritico = n26.includes('manancial') || locName.includes('carmo') || locName.includes('canguera') || locName.includes('vinho');
         const d2Text = isSaneamentoCritico
-            ? 'Região sem rede de esgoto da Sabesp. Novos condomínios multiplicam poços profundos e fossas sobre áreas de recarga de mananciais.'
-            : 'São Roque trata apenas 47,8% do esgoto. Autorizar novos prédios antes de ampliar as estações da Sabesp agrava a falta d\'água no verão.';
+            ? 'Área sensível de manancial que exige dados oficiais sobre capacidade de abastecimento e esgotamento por bairro. Embora o PLC 3 (p. 11) preveja atestado de existência de redes para EIV, a existência de rede não informa a capacidade real de atendimento.'
+            : 'Dados históricos oficiais indicam defasagem no saneamento (SNIS 2022: 49,8% da população com coleta; ARSESP 2020: 71,5% ante meta de 90%). Pedimos capacidade de água e esgoto por bairro, demanda adicional e distinção entre viabilidade (antes da aprovação) e ligação/funcionamento (antes da ocupação).';
 
-        const d3Text = `Autoriza construções de até ${spec26.gabarito} e até ${spec26.to} de concreto no lote, reduzindo o sol, a ventilação e a privacidade das casas vizinhas.`;
+        const d3Text = `A proposta indica gabarito de até ${spec26.gabarito} e taxa de ocupação de até ${spec26.to}. Pedimos publicação clara dos critérios técnicos e comparativo com o zoneamento legalmente vigente.`;
 
         const isViaryBottleneck = locName.includes('mailasqui') || locName.includes('raposo');
         const d4Text = isViaryBottleneck
-            ? 'Aumento de veículos sem duplicação de acessos locais gera congestionamentos na Raposo Tavares e vias de ligação.'
-            : 'Ruas estreitas de bairro recebem fluxo intenso de novas moradias sem alargamento ou obras viárias.';
+            ? 'Corredor com fluxo intenso na Rodovia Raposo Tavares; pedimos estudos de capacidade viária, drenagem pluvial e delimitação das áreas de contribuição para prevenção de alagamentos e deslizamentos.'
+            : 'Pedimos sobreposição oficial das áreas de risco (Carta XIII municipal / 22 áreas e setores SGB/CPRM 2023, incluindo Paisagem Colonial/Goianã), delimitação das áreas de contribuição pluvial e indicação das medidas de proteção por trecho.';
 
         const html = `
             ${leadImpactHtml}
@@ -276,7 +277,7 @@ window.AppDiagnostics = {
                 <div class="clean-impact-item">
                     <div class="clean-impact-header">
                         <i data-lucide="badge-dollar-sign" style="color:#f59e0b;width:15px;height:15px;"></i>
-                        <span>1. Seu Bolso &amp; IPTU</span>
+                        <span>1. Área Rural &amp; Tributação (ITR/IPTU)</span>
                     </div>
                     <div class="clean-impact-body">${d1Text}</div>
                 </div>
@@ -284,7 +285,7 @@ window.AppDiagnostics = {
                 <div class="clean-impact-item">
                     <div class="clean-impact-header">
                         <i data-lucide="droplet" style="color:#38bdf8;width:15px;height:15px;"></i>
-                        <span>2. Água &amp; Esgoto</span>
+                        <span>2. Água &amp; Esgoto (Capacidade Real)</span>
                     </div>
                     <div class="clean-impact-body">${d2Text}</div>
                 </div>
@@ -292,7 +293,7 @@ window.AppDiagnostics = {
                 <div class="clean-impact-item">
                     <div class="clean-impact-header">
                         <i data-lucide="building" style="color:#60a5fa;width:15px;height:15px;"></i>
-                        <span>3. Obras &amp; Vizinhança</span>
+                        <span>3. Parâmetros &amp; Critérios Públicos</span>
                     </div>
                     <div class="clean-impact-body">${d3Text}</div>
                 </div>
@@ -300,14 +301,14 @@ window.AppDiagnostics = {
                 <div class="clean-impact-item">
                     <div class="clean-impact-header">
                         <i data-lucide="car" style="color:#a78bfa;width:15px;height:15px;"></i>
-                        <span>4. Trânsito &amp; Chuvas</span>
+                        <span>4. Drenagem, Riscos &amp; Mobilidade</span>
                     </div>
                     <div class="clean-impact-body">${d4Text}</div>
                 </div>
             </div>
 
             <div class="clean-notice-strip">
-                ⚖️ <strong>Decisão na Câmara Municipal:</strong> A liberação para construtoras vale imediatamente após a aprovação da lei, enquanto as melhorias de saneamento e viárias não possuem prazo ou verba garantida.
+                ⚖️ <strong>Revisão Documental (Versão 2 • 01/12/2026):</strong> As informações desta tela foram atualizadas após conferência das fontes oficiais (PLCs 3 e 4/2026-E, SNIS 2022, ARSESP 2020, Carta XIII e SGB 2023).
             </div>
         `;
 

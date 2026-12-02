@@ -13,16 +13,20 @@ window.AppConfig = {
     TILE_BASE_URL: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
     TILE_LABELS_URL: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
 
-    // Configuração 100% Real da Petição Pública (Zero Placeholders)
+    // Configuração 100% Real da Petição Pública — Versão 2 (Publicada em 01/12/2026)
     PETITION: {
         TITLE: 'Crescer exige responsabilidade!',
+        VERSION: 'v2',
+        VERSION_DATE: '2026-12-01',
+        VERSION_DATE_BR: '01/12/2026',
+        VERSION_LABEL: 'Versão 2 (01/12/2026)',
         BASE_GOAL: 150,
         GOAL_STEP: 100,
         GOAL: 150,
-        STORAGE_KEY: 'srq_plano_diretor_peticao_real_v2',
-        // Contador Global Cloud Real-Time (Abacus Open Counter API)
-        ABACUS_GET_URL: 'https://abacus.jasoncameron.dev/get/qSo0fglBAh0RrVs_/GmJj17ZrOh88b2IZ',
-        ABACUS_HIT_URL: 'https://abacus.jasoncameron.dev/hit/qSo0fglBAh0RrVs_/GmJj17ZrOh88b2IZ',
+        STORAGE_KEY: 'srq_plano_diretor_peticao_v2_20261201',
+        // Contador legado da v1 desativado para que o contador da Versão 2 comece rigorosamente em zero
+        ABACUS_GET_URL: null,
+        ABACUS_HIT_URL: null,
         // Webhook Serverless (Google Apps Script / Planilha do Google Sheets)
         REMOTE_WEBHOOK_URL: 'https://script.google.com/macros/s/AKfycbxZKOzHVHUj2Alr_IXeMcHO4M8YN97Oh01630DbGhSVXaXXt5k2SUpHqYty1zDzZg8x/exec'
     },
@@ -39,7 +43,7 @@ window.AppConfig = {
         'Zona Urbana Central': { gabarito: '21 metros (7 andares)', to: '80%', ca: '4.8', tp: '10%', perfil: 'Centro Histórico e Comercial' },
         'Zona Urbana Industrial': { gabarito: '24 metros (8 andares)', to: '60%', ca: '2.1', tp: '20%', perfil: 'Zona Industrial' },
         'ZUPA': { gabarito: '6 metros (2 andares)', to: '25%', ca: '0.5', tp: '75%', perfil: 'Proteção Ambiental e Mananciais' },
-        'Rural': { gabarito: '9 metros (2 andares)', to: '20%', ca: '0.2', tp: '80%', perfil: 'Área Rural (Módulo INCRA 20.000m²)' },
+        'Rural': { gabarito: '9 metros (2 andares)', to: '20%', ca: '0.2', tp: '80%', perfil: 'Área Rural (Fração Mínima INCRA 20.000 m²)' },
         'Central': { gabarito: 'Até 15 metros', to: '70%', ca: '2.0', tp: '15%', perfil: 'Centro Tradicional' },
         'Consolidação urbana': { gabarito: 'Até 12 metros', to: '60%', ca: '1.5', tp: '20%', perfil: 'Bairros Consolidados' },
         'Densidade Alta': { gabarito: 'Até 18 metros', to: '60%', ca: '2.0', tp: '20%', perfil: 'Alta Densidade' },
@@ -103,10 +107,10 @@ window.AppConfig = {
         { name: 'Rodovia Prefeito Quintino de Lima', bairro: 'Paisagem Colonial / Ibiúna', coords: [-23.5580, -47.1500], tags: 'quintino de lima ibiuna saída' },
         { name: 'Rodovia Lívio Tagliassachi', bairro: 'Acesso Castello', coords: [-23.4850, -47.1550], tags: 'livio tagliassachi acesso castello pedagio' },
         { name: 'Rua Álvaro Villaça (Gleba Marmeleiro)', bairro: 'Marmeleiro', coords: [-23.5400, -47.1550], tags: 'alvaro villaca marmeleiro leilao pncp matricula 24354 desafetacao lc 125' },
-        { name: 'Loteamento Patrimônio do Carmo', bairro: 'Bairro do Carmo', coords: [-23.5950, -47.1780], tags: 'patrimonio do carmo loteamento contrato cri art 36 lc 40 apa' },
-        { name: 'Loteamento Planalto Verde', bairro: 'Bairro do Carmo', coords: [-23.6080, -47.1750], tags: 'planalto verde condomínio contrato cri art 36 lc 40' },
-        { name: 'Loteamento Parque Taxaquara', bairro: 'Bairro do Carmo', coords: [-23.6120, -47.1820], tags: 'parque taxaquara condominio contrato cri art 36 lc 40' },
-        { name: 'Loteamento Chácaras Primavera', bairro: 'Bairro do Carmo', coords: [-23.5980, -47.1890], tags: 'chacaras primavera condominio contrato cri art 36 lc 40' },
+        { name: 'Loteamento Patrimônio do Carmo', bairro: 'Bairro do Carmo', coords: [-23.5950, -47.1780], tags: 'patrimonio do carmo loteamento contrato cri art 71 plc 4 lc 40 apa' },
+        { name: 'Loteamento Planalto Verde', bairro: 'Bairro do Carmo', coords: [-23.6080, -47.1750], tags: 'planalto verde condomínio contrato cri art 71 plc 4 lc 40' },
+        { name: 'Loteamento Parque Taxaquara', bairro: 'Bairro do Carmo', coords: [-23.6120, -47.1820], tags: 'parque taxaquara condominio contrato cri art 71 plc 4 lc 40' },
+        { name: 'Loteamento Chácaras Primavera', bairro: 'Bairro do Carmo', coords: [-23.5980, -47.1890], tags: 'chacaras primavera condominio contrato cri art 71 plc 4 lc 40' },
         { name: 'Território Quilombola do Carmo (AEIA 7)', bairro: 'Quilombo do Carmo', coords: [-23.6150, -47.1900], tags: 'quilombo carmo itesp comunidade tradicional aeia manancial' },
         { name: 'Bairro Gabriel Piza', bairro: 'Gabriel Piza', coords: [-23.5180, -47.1220], tags: 'gabriel piza moradia residencial' },
         { name: 'Bairro Cambará', bairro: 'Cambará', coords: [-23.5220, -47.1310], tags: 'cambara cambará centro' },
