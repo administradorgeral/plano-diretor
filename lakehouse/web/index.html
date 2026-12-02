@@ -34,24 +34,20 @@
         <button class="segment-btn active" id="btnSpotZoning" data-mode="spot_zoning" style="color: #f87171;">Contraste (ISZ)</button>
     </div>
 
-    <!-- 2. Ações no Topo Direito: Botão da Petição v2 + Nota de Esclarecimento -->
+    <!-- 2. Ações no Topo Direito: Botão do Protocolo Oficial (Coleta Encerrada) + Nota de Esclarecimento -->
     <div class="top-actions">
         <button type="button" class="btn-petition top-petition-btn" id="btnTopPetition"
-            title="Assinar Manifesto (Versão 2 • 01/12/2026): Crescer exige responsabilidade!">
-            <span class="pulse-dot"></span>
-            <i data-lucide="pen-tool" style="width: 14px; height: 14px; color: #a7f3d0; flex-shrink: 0;"></i>
-            <span class="petition-label-text">ASSINAR VERSÃO 2</span>
-            <span class="petition-counter-pill" title="Adesões à Versão 2 (iniciada em 01/12/2026)">
-                <span data-petition-count>0</span>
-            </span>
+            title="Coleta encerrada • Ler texto protocolado em 01/12/2026">
+            <i data-lucide="file-check-2" style="width: 14px; height: 14px; color: #a7f3d0; flex-shrink: 0;"></i>
+            <span class="petition-label-text">PROTOCOLADO • 01/12/2026</span>
         </button>
-        <button class="top-action-btn" id="btnTopClarification" title="Nota de Esclarecimento (o que mudou na v2)" style="border-color: rgba(251, 191, 36, 0.55); color: #fde68a;">
+        <button class="top-action-btn" id="btnTopClarification" title="Nota de Esclarecimento Protocolada" style="border-color: rgba(251, 191, 36, 0.55); color: #fde68a;">
             <i data-lucide="file-warning" style="width: 16px; height: 16px;"></i>
         </button>
         <button class="top-action-btn" id="btnRecenter" title="Centralizar Mapa">
             <i data-lucide="crosshair" style="width: 16px; height: 16px;"></i>
         </button>
-        <button class="top-action-btn" id="btnTopRaioX" title="Resumo e Aviso da Revisão (v2)">
+        <button class="top-action-btn" id="btnTopRaioX" title="Resumo do Protocolo (01/12/2026)">
             <i data-lucide="scan" style="width: 16px; height: 16px;"></i>
         </button>
         <button class="top-action-btn" id="btnInfo" title="Fontes de Dados e Metodologia">
@@ -106,9 +102,8 @@
         </div>
 
         <div class="sheet-header">
-            <div class="sheet-badge-urgente">
-                <span class="beacon-pulse-red"></span>
-                <span>PLCs 3 E 4/2026-E • VERSÃO 2 (01/12/2026)</span>
+            <div class="sheet-badge-urgente" style="background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.45); color: #a7f3d0;">
+                <span>✅ PROTOCOLADO • COLETA DE ASSINATURAS ENCERRADA (01/12/2026)</span>
             </div>
             <button type="button" class="sheet-close-btn" id="btnDismissSheet" title="Explorar o Mapa" aria-label="Fechar e ver o mapa">
                 <i data-lucide="x" style="width: 16px; height: 16px;"></i>
@@ -116,78 +111,75 @@
         </div>
 
         <div class="sheet-body">
-            <!-- Aviso Claro da Revisão Documental (Página Inicial) -->
-            <div class="revision-notice-box" id="homeRevisionNotice" style="margin-bottom: 12px;">
+            <!-- Aviso Claro de Encerramento e Protocolo Realizado -->
+            <div class="revision-notice-box" id="homeRevisionNotice" style="margin-bottom: 12px; border-color: rgba(52, 211, 153, 0.55); background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(15, 23, 42, 0.8)); color: #ecfdf5;">
                 <div class="revision-notice-header">
-                    <span class="revision-version-badge">📋 Nota de Esclarecimento • Versão 2 (01/12/2026)</span>
+                    <span class="revision-version-badge" style="background: rgba(16, 185, 129, 0.25); border-color: rgba(52, 211, 153, 0.6); color: #a7f3d0;">🔒 Coleta Encerrada • Protocolado em 01/12/2026</span>
                 </div>
                 <div>
-                    Conferimos as fontes e corrigimos quatro informações. Aqui você pode ler o que mudou e consultar o texto original. Se você já assinou, sua adesão anterior foi preservada. Apoiar a versão corrigida é uma nova decisão sua.
+                    A coleta de assinaturas foi encerrada. A <strong>Nota individual de esclarecimento</strong> e o <strong>Complemento à manifestação individual</strong> referentes aos <strong>PLCs nº 3/2026-E (9181/2026) e nº 4/2026-E (9182/2026)</strong> foram protocolados em 01/12/2026. O texto original da primeira versão (extrato de 01/12/2026 às 22h21 com <strong>93 registros</strong>) continua disponível para consulta pública.
                 </div>
                 <div class="revision-notice-actions">
-                    <button type="button" class="revision-pill-btn" id="btnSheetOpenClarification">📋 Ler o que mudou (Nota de Esclarecimento)</button>
+                    <button type="button" class="revision-pill-btn" id="btnSheetOpenClarification">📋 Ler Nota de Esclarecimento</button>
                     <a class="revision-pill-btn secondary" href="manifesto-v1.html" target="_blank" rel="noopener">📄 Consultar texto original (v1)</a>
                 </div>
             </div>
 
             <h2 class="sheet-headline">
-                Revisão do Plano Diretor de São Roque (PLCs 3 e 4/2026-E)
+                Manifestação Protocolada — Plano Diretor de São Roque (PLCs 3 e 4/2026-E)
             </h2>
             <p class="sheet-lead">
-                Quatro pontos que merecem resposta pública da Prefeitura e da Câmara antes da votação:
+                Quatro pedidos protocolados para apreciação antes da votação na Câmara Municipal:
             </p>
 
-            <!-- Os 4 Pontos Revisados -->
+            <!-- Os 4 Pontos Protocolados -->
             <div class="sheet-impact-cards">
                 <div class="sheet-impact-card h2o">
                     <div class="sheet-impact-icon">🚰</div>
                     <div class="sheet-impact-content">
                         <h4>1. Água e esgoto (capacidade real)</h4>
-                        <p>Pedimos capacidade por bairro, demanda adicional e obras — além do atestado de existência de redes (PLC 3, p. 11).</p>
+                        <p>Capacidade por bairro, demanda adicional e obras — distinguindo viabilidade (antes da aprovação) e ligação/funcionamento (antes da ocupação).</p>
                     </div>
                 </div>
 
                 <div class="sheet-impact-card rural">
                     <div class="sheet-impact-icon">🚜</div>
                     <div class="sheet-impact-content">
-                        <h4>2. Área rural e ITR / IPTU</h4>
-                        <p>Estimativa cidadã aponta -1.670,71 ha frente a 2006; pedimos mapa frente ao vigente e esclarecimento tributário.</p>
+                        <h4>2. Área rural e tributação (ITR / IPTU)</h4>
+                        <p>Mapa oficial frente ao zoneamento legalmente vigente, propriedades produtivas atingidas e nota técnica sobre efeitos tributários.</p>
                     </div>
                 </div>
 
                 <div class="sheet-impact-card green">
                     <div class="sheet-impact-icon">⚖️</div>
                     <div class="sheet-impact-content">
-                        <h4>3. Quatro loteamentos (art. 71, § 1º) e 4. Áreas de risco</h4>
-                        <p>Pedimos comparativo da regra da p. 36 do PLC 4 e medidas de proteção nas áreas da Carta XIII e SGB 2023 (ex.: Paisagem Colonial/Goianã).</p>
+                        <h4>3. Quatro loteamentos (art. 71, § 1º) e 4. Enchentes e encostas</h4>
+                        <p>Quadro comparativo da regra da p. 36 do PLC 4 e comparativo entre Carta XIII e SGB/CPRM 2023 (incluindo Paisagem Colonial/Goianã).</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Faixa do Contador da Versão 2 + Histórico Preservado v1 -->
-            <div class="sheet-counter-strip" style="flex-direction: column; align-items: stretch; gap: 6px;">
-                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
-                    <div class="sheet-counter-left">
-                        <i data-lucide="users" style="width: 15px; height: 15px; color: #34d399;"></i>
-                        <span>Versão 2 (01/12/2026): <strong data-petition-count>0</strong> adesões</span>
-                    </div>
-                    <span class="sheet-counter-goal">Meta v2: 150</span>
+            <!-- Resumo de Participação na Primeira Versão -->
+            <div class="sheet-counter-strip" style="flex-direction: column; align-items: stretch; gap: 5px;">
+                <div class="sheet-counter-left">
+                    <i data-lucide="file-check-2" style="width: 15px; height: 15px; color: #34d399;"></i>
+                    <span><strong>Coleta encerrada</strong> • Extrato da 1ª versão (01/12/2026 às 22h21): <strong>93 registros</strong></span>
                 </div>
-                <div style="font-size: 11px; color: #cbd5e1; border-top: 1px solid rgba(148,163,184,0.2); padding-top: 5px;">
-                    Histórico anterior à revisão (v1): <strong data-v1-count>0</strong> adesões preservadas em registro separado.
+                <div style="font-size: 11px; color: #cbd5e1;">
+                    As adesões anteriores permanecem vinculadas ao texto original (v1). Os pedidos revisados foram protocolados em nome individual.
                 </div>
             </div>
         </div>
 
-        <!-- Dois Botões Claros Ergonômicos (Thumb Zone / Mobile First) -->
+        <!-- Dois Botões Claros Ergonômicos -->
         <div class="sheet-footer">
             <button type="button" class="sheet-btn-primary" id="btnSheetSign">
-                <i data-lucide="pen-tool" style="width: 17px; height: 17px; stroke-width: 2.5;"></i>
-                <span>✍️ LER E APOIAR A VERSÃO 2 (01/12/2026)</span>
+                <i data-lucide="file-text" style="width: 17px; height: 17px; stroke-width: 2.5;"></i>
+                <span>📄 LER ÍNTEGRA DO TEXTO PROTOCOLADO (01/12/2026)</span>
             </button>
             <button type="button" class="sheet-btn-secondary" id="btnSheetExplore">
                 <i data-lucide="map" style="width: 16px; height: 16px;"></i>
-                <span>🗺️ Ver o que muda no meu Bairro no Mapa</span>
+                <span>🗺️ Explorar o Mapa de São Roque</span>
             </button>
         </div>
     </aside>
@@ -210,24 +202,21 @@
 
             <div class="modal-footer">
                 <button type="button" class="btn-petition" id="btnModalPetition">
-                    <i data-lucide="pen-tool" style="width: 14px; height: 14px; color: #a7f3d0; flex-shrink: 0;"></i>
-                    <span>ASSINAR PETIÇÃO AGORA!</span>
-                    <span class="petition-counter-pill">
-                        <span data-petition-count>0</span>
-                    </span>
+                    <i data-lucide="file-check-2" style="width: 14px; height: 14px; color: #a7f3d0; flex-shrink: 0;"></i>
+                    <span>VER TEXTO PROTOCOLADO (01/12/2026)</span>
                 </button>
                 <button class="modal-btn-action" id="btnModalExplore">Voltar ao Mapa</button>
             </div>
         </div>
     </div>
 
-    <!-- 6. Modal de Petição Pública Online — Versão 2 (01/12/2026) -->
+    <!-- 6. Modal do Texto Protocolado (Coleta de Assinaturas Encerrada em 01/12/2026) -->
     <div class="modal-overlay" id="petitionModal">
         <div class="modal-card petition-modal-card">
             <div class="modal-header">
                 <div class="modal-title-wrap">
-                    <span class="modal-tag" style="color: #34d399;">MANIFESTO CIDADÃO • VERSÃO 2 (PUBLICADA EM 01/12/2026) • PLCs 3 E 4/2026-E</span>
-                    <h2>Crescer exige responsabilidade!</h2>
+                    <span class="modal-tag" style="color: #34d399;">PROTOCOLO OFICIAL • COLETA DE ASSINATURAS ENCERRADA (01/12/2026)</span>
+                    <h2>Manifestação Protocolada — PLCs 3 e 4/2026-E</h2>
                 </div>
                 <button class="modal-close-btn" id="btnClosePetitionModal" aria-label="Fechar">
                     <i data-lucide="x" style="width: 18px; height: 18px;"></i>
@@ -235,242 +224,126 @@
             </div>
 
             <div class="modal-body">
-                <!-- Nota de Esclarecimento obrigatória ANTES do texto e do botão de assinatura -->
-                <div class="revision-notice-box" id="petitionRevisionNotice">
+                <!-- Banner de Encerramento da Coleta -->
+                <div class="revision-notice-box" id="petitionClosedNotice" style="border-color: rgba(52, 211, 153, 0.55); background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(15, 23, 42, 0.8)); color: #ecfdf5;">
                     <div class="revision-notice-header">
-                        <span class="revision-version-badge">📋 Nota de Esclarecimento • Versão 2 (01/12/2026)</span>
+                        <span class="revision-version-badge" style="background: rgba(16, 185, 129, 0.25); border-color: rgba(52, 211, 153, 0.6); color: #a7f3d0;">🔒 Coleta de Assinaturas Encerrada • 01/12/2026</span>
                     </div>
                     <div>
-                        Conferimos as fontes e corrigimos quatro informações. Aqui você pode ler o que mudou e consultar o texto original. Se você já assinou, sua adesão anterior foi preservada como <em>"adesão anterior à revisão"</em>. Apoiar a versão corrigida é uma nova decisão sua — <strong>o contador da Versão 2 começa em zero</strong>.
+                        A coleta de novas assinaturas foi encerrada. Abaixo consta, para transparência pública, a íntegra do texto protocolado referente ao <strong>PLC 3/2026-E (protocolo 9181/2026)</strong> e ao <strong>PLC 4/2026-E (protocolo 9182/2026)</strong>. Nomes, CPFs, códigos individuais e relatos identificáveis não são exibidos nesta cópia pública (LGPD, arts. 6º e 12).
                     </div>
                     <div class="revision-notice-actions">
-                        <button type="button" class="revision-pill-btn" id="btnPetitionOpenClarification">📋 Ler Nota de Esclarecimento completa</button>
-                        <a class="revision-pill-btn secondary" href="manifesto-v1.html" target="_blank" rel="noopener">📄 Consultar cópia pública da Versão 1 (v1)</a>
+                        <a class="revision-pill-btn secondary" href="manifesto-v1.html" target="_blank" rel="noopener">📄 Consultar texto original da 1ª versão (v1)</a>
+                        <button type="button" class="revision-pill-btn" id="btnOpenPublicDoc">🖨️ Abrir Versão para Impressão / PDF</button>
                     </div>
                 </div>
 
-                <!-- Contador Real ao Vivo da Versão 2 (começando em zero) + Histórico v1 separado -->
-                <div class="petition-hero-counter">
-                    <div class="petition-counter-top">
-                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                            <span class="petition-big-number" id="petitionBigCount">0</span>
-                            <span
-                                style="font-size: 13px; font-weight: 800; color: #ecfdf5; margin-left: 2px;">adesões à
-                                Versão 2 (01/12/2026)</span>
-                            <span class="live-pulse-badge" title="Atualizações em tempo real ativas">
-                                <span class="pulse-dot"></span> VERSÃO 2
-                            </span>
-                        </div>
-                        <span class="petition-goal-label" id="petitionGoalText">Meta Versão 2: 150 adesões</span>
-                    </div>
-                    <div class="petition-progress-track">
-                        <div class="petition-progress-fill" id="petitionProgressFill" style="width: 0%;"></div>
-                    </div>
-                    <div class="v1-history-strip">
-                        <span>📁 <strong>Histórico da mobilização (v1):</strong> <strong data-v1-count>0</strong> adesões anteriores à revisão preservadas</span>
-                        <a href="manifesto-v1.html" target="_blank" rel="noopener" style="color: #fde68a; font-weight: 700; text-decoration: underline;">Ver texto v1</a>
-                    </div>
-                </div>
-
-                <!-- Atalho Imediato para Ver Adesões v2 e Histórico v1 -->
-                <button type="button" class="btn-jump-signatures" id="btnJumpToSignatures"
-                    style="width: 100%; padding: 11px 16px; margin-bottom: 12px; background: rgba(16, 185, 129, 0.18); border: 1.5px solid rgba(52, 211, 153, 0.5); border-radius: 12px; color: #ecfdf5; font-size: 13px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s ease;">
-                    <i data-lucide="message-square-quote" style="width: 18px; height: 18px; color: #34d399;"></i>
-                    <span>Ver Adesões da Versão 2 (<strong data-petition-count>0</strong>) e Histórico v1 (<strong data-v1-count>0</strong>) ▾</span>
-                </button>
-
-                <!-- Síntese do Manifesto Revisado — Versão 2 (01/12/2026) -->
+                <!-- 1. Nota Individual de Esclarecimento (Texto Exato Protocolado) -->
                 <div class="petition-manifesto-box">
                     <h4>
-                        <i data-lucide="scale" style="width: 14px; height: 14px;"></i>
-                        Manifesto Revisado — Versão 2 (01/12/2026) • Pedidos sobre os PLCs 3 e 4/2026-E:
+                        <i data-lucide="file-warning" style="width: 14px; height: 14px; color: #fde68a;"></i>
+                        Nota individual de esclarecimento — PLC 3/2026-E (9181/2026) e PLC 4/2026-E (9182/2026)
                     </h4>
+                    <p style="font-size: 12.5px; color: #e2e8f0; line-height: 1.55; margin: 0 0 10px 0;">
+                        Ao conferir as fontes antes do primeiro protocolo, identifiquei referências que precisam de correção. Apresento estes esclarecimentos em meu próprio nome. As adesões já registradas dizem respeito ao texto apresentado a cada pessoa no momento da assinatura. Assumo a responsabilidade por esta nota e pelos pedidos que formulo a seguir.
+                    </p>
                     <ul class="petition-ponto-list">
                         <li>
                             <span>1.</span>
-                            <span><strong>Água e Esgoto (Capacidade Real):</strong> Reconhecendo que o PLC 3/2026-E (p. 11) já prevê atestado de existência das redes para EIV, pedimos dados oficiais de capacidade de água e esgoto por bairro, demanda adicional e obras necessárias (no SNIS 2022 a coleta atingia 49,8% da população e na ARSESP 2020 era 71,5% ante meta de 90%), distinguindo comprovação de viabilidade (antes da aprovação) da comprovação de ligação e funcionamento (antes da ocupação).</span>
+                            <span><strong>Água e esgoto.</strong> O procedimento MPSP 0439.0000192/2025 trata de patrimônio público. Retiro essa referência como fundamento do percentual de 47,8%, que não pude confirmar. O PLC 3 já prevê atestado de existência das redes nos casos de estudo de impacto de vizinhança. Peço dados sobre a capacidade de atendimento de cada bairro e as obras necessárias.</span>
                         </li>
                         <li>
                             <span>2.</span>
-                            <span><strong>Área Rural e Efeitos Tributários (ITR/IPTU):</strong> Diante da estimativa cidadã de -1.670,71 ha comparando 2006 com 2026, pedimos comparação oficial com o zoneamento legalmente vigente, mapa das áreas que efetivamente mudam, identificação das propriedades produtivas atingidas e esclarecimento dos efeitos sobre ITR e IPTU caso a caso (CTN, art. 32, §§ 1º e 2º; STJ, Tema 174 e Súmula 626; Fração Mínima de Parcelamento do INCRA: 20.000 m²).</span>
+                            <span><strong>Área rural e impostos.</strong> Os 1.670,71 hectares são uma estimativa do estudo cidadão que comparou 2006 com a proposta de 2026. Peço a comparação com o mapa legalmente vigente. O efeito sobre IPTU ou ITR depende da legislação e da situação de cada imóvel. O CTN não estabelece a regra geral de três melhoramentos mencionada no manifesto. Os 20.000 m² correspondem à fração mínima de parcelamento indicada pelo Incra para São Roque.</span>
                         </li>
                         <li>
                             <span>3.</span>
-                            <span><strong>Quatro Loteamentos (Art. 71, § 1º — PLC 4, p. 36) e Critérios Transparentes:</strong> Pedimos publicação do comparativo entre o lote mínimo pela regra geral e o que passa a valer em Planalto Verde, Parque Taxaquara, Chácaras Primavera e Patrimônio do Carmo (remetidos ao contrato padrão ou registro imobiliário), quem pode ser beneficiado pela diferença e qual razão pública justifica o tratamento, com critérios objetivos e audiências públicas antes de mudanças de zoneamento.</span>
+                            <span><strong>Quatro loteamentos.</strong> A regra sobre lotes mínimos está no art. 71, § 1º, da LC 40/2006, na redação proposta pelo PLC 4, página 36. Corrijo a indicação do art. 36. Peço que sejam publicados os critérios, a justificativa e o tratamento dado a áreas semelhantes. O índice usado pelo site, sozinho, não demonstra favorecimento.</span>
                         </li>
                         <li>
                             <span>4.</span>
-                            <span><strong>Áreas de Risco e Proteção à Vida:</strong> Pedimos comparação oficial entre as 22 áreas da Carta XIII municipal/IPT e os 3 setores do arquivo vetorial do SGB/CPRM (2023) — destacando o setor de risco muito alto em Paisagem Colonial/Goianã (Rua Matias de Albuquerque, trecho nº 21) — com delimitação da área de contribuição pluvial a montante, indicação das regras de proteção por trecho e apreciação da proposta local de 50% de permeabilidade mediante justificativa técnica.</span>
+                            <span><strong>Áreas de risco.</strong> As 22 áreas aparecem na carta municipal. O arquivo vetorial do Serviço Geológico do Brasil de 2023 examinado contém três setores. Peço que sejam comparados os mapas e indicadas as medidas de proteção para cada trecho. Os 50% de permeabilidade constam como proposta no manifesto. A Lei 12.608/2012 não fixa esse percentual.</span>
+                        </li>
+                    </ul>
+                    <p style="font-size: 12px; color: #cbd5e1; line-height: 1.5; margin: 10px 0 0 0;">
+                        Peço que esta nota acompanhe a leitura do manifesto. Eventual adesão a uma versão revista deve ser registrada separadamente. Solicito ciência do encaminhamento dado a esta manifestação.
+                    </p>
+                </div>
+
+                <!-- 2. Complemento à Manifestação Individual (Texto Exato Protocolado) -->
+                <div class="petition-manifesto-box" style="border-color: rgba(52, 211, 153, 0.45);">
+                    <h4>
+                        <i data-lucide="scale" style="width: 14px; height: 14px; color: #34d399;"></i>
+                        Complemento à manifestação individual — PLC 3/2026-E (9181/2026) e PLC 4/2026-E (9182/2026)
+                    </h4>
+                    <p style="font-size: 12.5px; color: #e2e8f0; line-height: 1.55; margin: 0 0 8px 0;">
+                        Apresento os quatro pedidos abaixo em meu próprio nome. Peço sua juntada, juntamente com a manifestação e a nota de esclarecimento, aos dois processos e sua apreciação antes da votação.
+                    </p>
+                    <p style="font-size: 12px; color: #94a3b8; font-style: italic; line-height: 1.5; margin: 0 0 10px 0;">
+                        Os parágrafos reproduzem os pedidos da versão 2 do manifesto "Crescer exige responsabilidade!", publicada em 01/12/2026. As adesões anteriores permanecem vinculadas à versão anterior.
+                    </p>
+                    <ul class="petition-ponto-list">
+                        <li>
+                            <span>•</span>
+                            <span><strong>Água e esgoto:</strong> Solicitamos a publicação da capacidade disponível de água e esgoto por bairro, da demanda adicional estimada para os novos índices urbanísticos e das obras necessárias de ampliação. Propomos distinguir formalmente em lei a comprovação de viabilidade técnica (antes da aprovação do projeto) da comprovação de ligação e funcionamento efetivo das redes e tratamento (antes da ocupação / habite-se).</span>
+                        </li>
+                        <li>
+                            <span>•</span>
+                            <span><strong>Área rural e tributação:</strong> Defendemos a manutenção da zona rural e solicitamos: (a) mapa oficial das áreas que efetivamente mudam frente ao zoneamento legalmente vigente; (b) identificação das propriedades rurais produtivas atingidas; e (c) nota técnica explicando os efeitos tributários (ITR/IPTU) e os procedimentos de resguardo para produtores e chacareiros.</span>
+                        </li>
+                        <li>
+                            <span>•</span>
+                            <span><strong>Quatro loteamentos:</strong> Solicitamos quadro comparativo oficial informando, antes da votação: (1) qual seria o lote mínimo pela regra geral; (2) qual passa a valer em cada um dos quatro loteamentos; (3) quem pode ser beneficiado pela diferença; e (4) qual razão pública e tratamento conferido a áreas semelhantes justificam a exceção. Propomos ainda critérios objetivos, publicação prévia dos estudos técnicos (EIV, estudos ambientais e hidrológicos) e audiência pública para alterações de zoneamento.</span>
+                        </li>
+                        <li>
+                            <span>•</span>
+                            <span><strong>Enchentes e encostas:</strong> Solicitamos que a Prefeitura apresente o comparativo entre a Carta XIII e o mapeamento SGB/CPRM 2023, mostre o setor de Paisagem Colonial/Goianã no mapa, informe qual ocupação já é permitida, delimite a bacia de contribuição das águas pluviais a montante e indique expressamente qual regra protege as famílias em cada trecho — avaliando a adoção local de taxa mínima de permeabilidade de 50% e dispositivos de contenção pluvial mediante justificativa técnica.</span>
                         </li>
                     </ul>
                 </div>
 
-                <!-- Formulário de Assinatura com Validação Matemática de CPF -->
-                <form class="petition-form" id="petitionForm" novalidate>
-                    <div class="petition-error-msg" id="petitionErrorBox"></div>
-
-                    <div class="petition-field">
-                        <label for="petitionName">Nome Completo do Cidadão *</label>
-                        <input type="text" id="petitionName" class="petition-input"
-                            placeholder="Digite seu nome e sobrenome completos" required />
-                    </div>
-
-                    <div class="petition-field">
-                        <label for="petitionCpf">
-                            <span>CPF (Validação Algorítmica Módulo-11) *</span>
-                            <span id="cpfStatusHint" class="cpf-status-hint"></span>
-                        </label>
-                        <input type="text" id="petitionCpf" class="petition-input" placeholder="000.000.000-00"
-                            inputmode="numeric" maxlength="14" required />
-                    </div>
-
-                    <!-- Bairro / Região em Campo Dedicado Mobile-First (Largura Total para Conforto de Toque e Leitura) -->
-                    <div class="petition-field petition-field-bairro">
-                        <label for="petitionBairro">
-                            <span>Bairro / Região Afetada *</span>
-                            <span class="bairro-hint-pill">Toque no mapa ou selecione</span>
-                        </label>
-                        <select id="petitionBairro" class="petition-select" required>
-                            <option value="" disabled selected>Selecione seu Bairro ou Macrozona...</option>
-                            <optgroup label="📍 Macrozonas do Plano Diretor (2026)">
-                                <option value="Macrozona Rural (Sítios, Chácaras e Preservação)">Macrozona Rural (Sítios, Chácaras e Preservação)</option>
-                                <option value="Macrozona de Mananciais (Carmo, APA Itupararanga, Sorocamirim)">Macrozona de Mananciais (Carmo, APA Itupararanga, Sorocamirim)</option>
-                                <option value="Macrozona Urbana Consolidada (Centro, Taboão, Junqueira)">Macrozona Urbana Consolidada (Centro, Taboão, Junqueira)</option>
-                                <option value="Macrozona de Expansão (Mailasqui, São João Novo, Gabriel Piza)">Macrozona de Expansão (Mailasqui, São João Novo, Gabriel Piza)</option>
-                                <option value="Macrozona de Interesse Turístico (Roteiro do Vinho, Canguera)">Macrozona de Interesse Turístico (Roteiro do Vinho, Canguera)</option>
-                                <option value="Macrozona Estratégica (Raposo Tavares, Castello, Dona Catarina)">Macrozona Estratégica (Raposo Tavares, Castello, Dona Catarina)</option>
-                            </optgroup>
-                            <optgroup label="🏘️ Principais Bairros e Distritos">
-                                <option value="Bairro do Carmo">Bairro do Carmo</option>
-                                <option value="Centro">Centro</option>
-                                <option value="Canguera">Canguera</option>
-                                <option value="Mailasqui">Mailasqui</option>
-                                <option value="São João Novo">São João Novo</option>
-                                <option value="Saboó">Saboó</option>
-                                <option value="Gabriel Piza">Gabriel Piza</option>
-                                <option value="Taboão">Taboão</option>
-                                <option value="Guaçu">Guaçu</option>
-                                <option value="Vila Nova">Vila Nova</option>
-                                <option value="Paisagem Colonial">Paisagem Colonial</option>
-                                <option value="Marmeleiro">Marmeleiro</option>
-                                <option value="Vila Aguiar / Junqueira">Vila Aguiar / Junqueira</option>
-                                <option value="Jardim Conceição / Mosteiro">Jardim Conceição / Mosteiro</option>
-                                <option value="Outro Bairro / Todo o Município">Outro Bairro / Todo o Município</option>
-                            </optgroup>
-                        </select>
-                    </div>
-
-                    <div class="petition-form-row">
-                        <div class="petition-field">
-                            <label for="petitionVinculo">Vínculo com São Roque</label>
-                            <select id="petitionVinculo" class="petition-select">
-                                <option value="Morador(a)">Morador(a) de São Roque</option>
-                                <option value="Proprietário(a) / Produtor Rural">Proprietário(a) / Produtor(a) Rural</option>
-                                <option value="Trabalhador(a) / Comerciante">Trabalhador(a) / Comerciante Local</option>
-                                <option value="Estudante / Pesquisador(a)">Estudante / Pesquisador(a)</option>
-                            </select>
-                        </div>
-
-                        <div class="petition-field">
-                            <label for="petitionComment">Impacto na sua Rua (Opcional)</label>
-                            <input type="text" id="petitionComment" class="petition-input"
-                                placeholder="Ex: Sem rede de esgoto, risco de enchente..." />
-                        </div>
-                    </div>
-
-                    <label class="petition-lgpd-label">
-                        <input type="checkbox" id="petitionLgpd" checked required />
-                        <span>
-                            <strong>Ciência da Versão 2 (01/12/2026) &amp; LGPD (Lei 13.709/2018, arts. 6º e 12):</strong>
-                            Declaro que li a Nota de Esclarecimento e apoio expressamente a <strong>Versão 2</strong> do
-                            manifesto (publicada em 01/12/2026). Minha adesão registrará data, hora e versão exata do
-                            texto. O CPF passa por conferência de dígitos (Módulo-11) e hash SHA-256; na cópia pública do
-                            documento, CPFs, códigos individuais e relatos identificáveis são omitidos.
-                        </span>
-                    </label>
-
-                    <button type="submit" class="petition-submit-btn" id="btnSubmitPetition">
-                        <i data-lucide="check-circle" style="width: 18px; height: 18px; stroke-width: 2.5;"></i>
-                        <span>APOIAR A VERSÃO 2 (01/12/2026)</span>
-                    </button>
-                </form>
-
-                <!-- Box Pós-Assinatura: Protocolo + Compartilhamento + Nova Assinatura + Documento -->
-                <div class="petition-success-box" id="petitionSuccessBox">
-                    <div
-                        style="display: flex; align-items: center; gap: 8px; color: #34d399; font-weight: 900; font-size: 14px;">
-                        <i data-lucide="check-circle-2" style="width: 20px; height: 20px;"></i>
-                        <span id="petitionSuccessTitle">Adesão à Versão 2 Registrada com Sucesso!</span>
-                    </div>
-                    <p style="font-size: 12px; color: #e2e8f0; line-height: 1.45;">
-                        Sua adesão foi registrada com data, hora e vinculação expressa à <strong>Versão 2 (01/12/2026)</strong>. Compartilhe a versão revisada com seu bairro:
+                <!-- 3. Participação Cidadã na Primeira Versão -->
+                <div class="petition-manifesto-box" style="border-color: rgba(148, 163, 184, 0.35);">
+                    <h4>
+                        <i data-lucide="users" style="width: 14px; height: 14px; color: #93c5fd;"></i>
+                        Participação cidadã na primeira versão do manifesto
+                    </h4>
+                    <p style="font-size: 12.5px; color: #e2e8f0; line-height: 1.55; margin: 0;">
+                        Peço que a Câmara registre a participação dos cidadãos que aderiram à primeira versão do manifesto. Eles se manifestaram sobre saneamento, área rural, critérios de zoneamento e proteção das famílias em áreas de risco. O extrato gerado em <strong>01/12/2026 às 22h21</strong> exibia <strong>93 registros</strong>. As adesões dizem respeito ao texto original, que continua disponível para consulta. Os pedidos revisados são apresentados neste protocolo em meu próprio nome.
                     </p>
-                    <div class="petition-receipt-code" id="petitionReceiptDetails"></div>
-
-                    <div class="petition-share-grid">
-                        <button type="button" class="share-btn whatsapp" id="btnShareWhatsApp">
-                            <i data-lucide="share-2" style="width: 15px; height: 15px;"></i>
-                            <span>Compartilhar no WhatsApp</span>
-                        </button>
-                        <button type="button" class="share-btn copy" id="btnCopyPetitionLink">
-                            <i data-lucide="copy" style="width: 15px; height: 15px;"></i>
-                            <span>Copiar Texto e Link</span>
-                        </button>
-                        <button type="button" class="share-btn new-sig" id="btnSignAnotherCpf">
-                            <i data-lucide="user-plus" style="width: 15px; height: 15px;"></i>
-                            <span>➕ Registrar Apoio de Familiar / Vizinho neste Aparelho</span>
-                        </button>
-                    </div>
                 </div>
 
-                <!-- Botão do Documento Revisado (Versão 2 + Nota de Esclarecimento) -->
-                <button type="button" class="share-btn public-doc standalone" id="btnOpenPublicDoc">
-                    <i data-lucide="file-check-2" style="width: 16px; height: 16px; color: #34d399;"></i>
-                    <span>📄 Ver / Imprimir Manifesto Versão 2 + Nota de Esclarecimento</span>
-                </button>
-
-                <!-- Caderno de Adesões separado entre Versão 2 e Histórico v1 -->
-                <div class="recent-signatures-box" id="signaturesBox">
-                    <div class="recent-signatures-title" id="signaturesTitleToggle">
-                        <div style="display: flex; align-items: center; gap: 7px;">
-                            <i data-lucide="chevron-right" class="signatures-chevron" id="signaturesChevron" style="width: 14px; height: 14px; transform: rotate(90deg);"></i>
-                            <span>Registro de Adesões (Versão 2 &amp; Histórico v1)</span>
-                            <span class="recent-signatures-hint" id="signaturesCountHint">Recolher ▴</span>
-                        </div>
-                    </div>
-                    <div id="signaturesCollapsibleContent" style="display: flex; flex-direction: column; gap: 7px;">
-                        <div class="sig-version-tabs" id="sigVersionTabs">
-                            <button type="button" class="sig-version-tab active" data-sig-tab="v2" id="tabSigV2">
-                                ✅ Versão 2 — 01/12/2026 (<span data-petition-count>0</span>)
-                            </button>
-                            <button type="button" class="sig-version-tab" data-sig-tab="v1" id="tabSigV1">
-                                📁 Histórico v1 — Anteriores à revisão (<span data-v1-count>0</span>)
-                            </button>
-                        </div>
-                        <input type="text" id="sigSearchInput" placeholder="🔍 Filtrar por nome, bairro ou protocolo..." class="sig-search-input" />
-                        <div id="recentSignaturesList"></div>
-                    </div>
+                <!-- Compartilhamento do Registro Protocolado -->
+                <div class="petition-share-grid">
+                    <button type="button" class="share-btn whatsapp" id="btnShareWhatsApp">
+                        <i data-lucide="share-2" style="width: 15px; height: 15px;"></i>
+                        <span>Compartilhar no WhatsApp</span>
+                    </button>
+                    <button type="button" class="share-btn copy" id="btnCopyPetitionLink">
+                        <i data-lucide="copy" style="width: 15px; height: 15px;"></i>
+                        <span>Copiar Texto e Link</span>
+                    </button>
                 </div>
             </div>
 
             <div class="modal-footer">
                 <button type="button" class="share-btn public-doc" id="btnFooterPublicDoc"
                     style="width: auto; padding: 8px 14px; font-size: 11.5px;">
-                    <i data-lucide="file-text" style="width: 14px; height: 14px; color: #34d399;"></i>
-                    <span>Abrir Documento (Versão 2)</span>
+                    <i data-lucide="printer" style="width: 14px; height: 14px; color: #34d399;"></i>
+                    <span>Imprimir / PDF do Texto Protocolado</span>
                 </button>
                 <button type="button" class="modal-btn-action" id="btnBackToMapFromPetition">Voltar ao Mapa</button>
             </div>
         </div>
     </div>
 
-    <!-- 7. Modal de Visualização e Impressão do Manifesto Revisado (Versão 2 + Nota de Esclarecimento) -->
+    <!-- 7. Modal de Visualização e Impressão do Texto Protocolado (01/12/2026) -->
     <div class="modal-overlay" id="publicDocModal">
         <div class="modal-card public-doc-modal-card">
             <div class="modal-header">
                 <div class="modal-title-wrap">
-                    <span class="modal-tag" style="color: #34d399;">MANIFESTO CIDADÃO • VERSÃO 2 (01/12/2026) • DIREITO DE PETIÇÃO (ART. 5º, XXXIV, CF/88)</span>
-                    <h2>Manifesto Revisado (v2) &amp; Nota de Esclarecimento</h2>
+                    <span class="modal-tag" style="color: #34d399;">PROTOCOLADO EM 01/12/2026 • COLETA ENCERRADA • PLCs 3 E 4/2026-E</span>
+                    <h2>Íntegra Protocolada — Nota de Esclarecimento &amp; Complemento</h2>
                 </div>
                 <button class="modal-close-btn" id="btnClosePublicDocModal" aria-label="Fechar">
                     <i data-lucide="x" style="width: 18px; height: 18px;"></i>
@@ -482,7 +355,7 @@
                     <button type="button" class="petition-submit-btn" id="btnPrintPublicDoc"
                         style="padding: 9px 14px; font-size: 12px;">
                         <i data-lucide="printer" style="width: 15px; height: 15px;"></i>
-                        <span>Imprimir / Salvar em PDF (Cópia Pública)</span>
+                        <span>Imprimir / Salvar em PDF</span>
                     </button>
                     <a class="revision-pill-btn secondary" href="manifesto-v1.html" target="_blank" rel="noopener" style="padding: 9px 14px; font-size: 12px;">
                         📄 Ver Arquivo Original (v1)
@@ -493,13 +366,13 @@
         </div>
     </div>
 
-    <!-- 7.1. Modal da Nota de Esclarecimento Completa -->
+    <!-- 7.1. Modal da Nota de Esclarecimento Protocolada -->
     <div class="modal-overlay" id="clarificationModal">
         <div class="modal-card info-modal-card">
             <div class="modal-header">
                 <div class="modal-title-wrap">
-                    <span class="modal-tag" style="color: #fde68a;">TRANSPARÊNCIA DOCUMENTAL • REVISÃO DE 01/12/2026</span>
-                    <h2>Nota de Esclarecimento — O que mudou para a Versão 2</h2>
+                    <span class="modal-tag" style="color: #fde68a;">PROTOCOLADO EM 01/12/2026 • COLETA ENCERRADA</span>
+                    <h2>Nota Individual de Esclarecimento (PLCs 3 e 4/2026-E)</h2>
                 </div>
                 <button class="modal-close-btn" id="btnCloseClarificationModal" aria-label="Fechar">
                     <i data-lucide="x" style="width: 18px; height: 18px;"></i>
@@ -507,27 +380,27 @@
             </div>
             <div class="modal-body" style="gap: 14px;">
                 <p style="font-size: 13px; color: #fef3c7; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(251, 191, 36, 0.45); padding: 12px 14px; border-radius: 10px; line-height: 1.55; margin: 0;">
-                    Conferimos as fontes antes do protocolo e identificamos quatro pontos que precisavam de correção nos PLCs nº 3/2026-E (protocolo 9181/2026) e nº 4/2026-E (protocolo 9182/2026). <strong>As adesões anteriores à revisão foram preservadas em histórico separado e continuam vinculadas apenas ao texto original (Versão 1).</strong> O contador da <strong>Versão 2 (01/12/2026)</strong> começa em zero, e cada nova adesão registra data e versão exata.
+                    Ao conferir as fontes antes do primeiro protocolo, identifiquei referências que precisam de correção. Apresento estes esclarecimentos em meu próprio nome. As adesões já registradas dizem respeito ao texto apresentado a cada pessoa no momento da assinatura. <strong>A coleta de assinaturas foi encerrada e este texto foi protocolado em 01/12/2026.</strong>
                 </p>
 
                 <div class="clarification-list">
                     <div class="clarification-item">
-                        <strong>1. Água e esgoto:</strong> O procedimento MPSP nº 0439.0000192/2025 trata de patrimônio público/enriquecimento ilícito (DOESP 03/07/2025, p. 44) e foi retirado como fundamento do percentual de 47,8%, que não pôde ser confirmado. Nos dados verificados do acervo, o SNIS (2022) aponta 49,8% da população com coleta e a ARSESP (2020) aponta 71,5% ante meta de 90%. O PLC 3/2026-E (p. 11) já prevê atestado de existência das redes para Estudo de Impacto de Vizinhança, mas a existência de tubulação não informa a capacidade de atendimento. Pedimos dados de capacidade por bairro, demanda adicional e obras necessárias, distinguindo viabilidade (antes da aprovação) de ligação/funcionamento (antes da ocupação).
+                        <strong>1. Água e esgoto.</strong> O procedimento MPSP 0439.0000192/2025 trata de patrimônio público. Retiro essa referência como fundamento do percentual de 47,8%, que não pude confirmar. O PLC 3 já prevê atestado de existência das redes nos casos de estudo de impacto de vizinhança. Peço dados sobre a capacidade de atendimento de cada bairro e as obras necessárias.
                     </div>
                     <div class="clarification-item">
-                        <strong>2. Área rural e impostos (ITR / IPTU):</strong> Os 1.670,71 hectares são a estimativa do estudo cidadão comparando o mapa de 2006 com a proposta de 2026. Pedimos a comparação oficial com o zoneamento legalmente vigente (incluindo alterações posteriores a 2006), o mapa das áreas que efetivamente mudam e a identificação das propriedades produtivas atingidas. Retiramos a referência incorreta a "três melhoramentos" no CTN (o art. 32, § 1º menciona dois e prevê outra hipótese no § 2º; além disso, exploração rural comprovada pode manter incidência de ITR mesmo em zona urbana — STJ, Tema 174 e Súmula 626). Os 20.000 m² correspondem à Fração Mínima de Parcelamento registrada pelo INCRA para São Roque.
+                        <strong>2. Área rural e impostos.</strong> Os 1.670,71 hectares são uma estimativa do estudo cidadão que comparou 2006 com a proposta de 2026. Peço a comparação com o mapa legalmente vigente. O efeito sobre IPTU ou ITR depende da legislação e da situação de cada imóvel. O CTN não estabelece a regra geral de três melhoramentos mencionada no manifesto. Os 20.000 m² correspondem à fração mínima de parcelamento indicada pelo Incra para São Roque.
                     </div>
                     <div class="clarification-item">
-                        <strong>3. Quatro loteamentos (art. 71, § 1º):</strong> Corrigimos a indicação do art. 36 para o <strong>art. 71, § 1º da LC 40/2006 na redação proposta pelo PLC 4/2026-E (página 36)</strong>, que remete o tamanho mínimo dos lotes de Planalto Verde, Parque Taxaquara, Chácaras Primavera e Patrimônio do Carmo ao contrato padrão ou ao registro imobiliário. O texto legal e o índice calculado pelo site (ISZ), sozinhos, não demonstram favorecimento nem que os quatro loteamentos estejam integralmente na APA, mas justificam pedir o comparativo entre a regra geral e a específica, quem se beneficia da diferença e qual razão pública a fundamenta.
+                        <strong>3. Quatro loteamentos.</strong> A regra sobre lotes mínimos está no art. 71, § 1º, da LC 40/2006, na redação proposta pelo PLC 4, página 36. Corrijo a indicação do art. 36. Peço que sejam publicados os critérios, a justificativa e o tratamento dado a áreas semelhantes. O índice usado pelo site, sozinho, não demonstra favorecimento.
                     </div>
                     <div class="clarification-item">
-                        <strong>4. Áreas de risco e permeabilidade:</strong> Separamos as bases: a Carta XIII municipal/IPT apresenta 22 áreas, enquanto o arquivo vetorial do SGB/CPRM (2023) examinado contém 3 setores — destacando o setor de risco muito alto por movimento de massa em Paisagem Colonial/Goianã (Rua Matias de Albuquerque, trecho nº 21). Esclarecemos que os 50% de permeabilidade constam como proposta local do manifesto, pois a Lei Federal nº 12.608/2012 não fixa esse percentual. Pedimos comparação dos mapas, delimitação da área de contribuição pluvial a montante e indicação das medidas de proteção por trecho.
+                        <strong>4. Áreas de risco.</strong> As 22 áreas aparecem na carta municipal. O arquivo vetorial do Serviço Geológico do Brasil de 2023 examinado contém três setores. Peço que sejam comparados os mapas e indicadas as medidas de proteção para cada trecho. Os 50% de permeabilidade constam como proposta no manifesto. A Lei 12.608/2012 não fixa esse percentual.
                     </div>
                 </div>
 
                 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                     <a class="revision-pill-btn secondary" href="manifesto-v1.html" target="_blank" rel="noopener">📄 Consultar cópia pública do texto original (v1)</a>
-                    <button type="button" class="revision-pill-btn" id="btnClarificationGoToSign">✍️ Ler e apoiar a Versão 2 (01/12/2026)</button>
+                    <button type="button" class="revision-pill-btn" id="btnClarificationGoToSign">📄 Ler Texto Protocolado Completo</button>
                 </div>
             </div>
             <div class="modal-footer">
@@ -623,14 +496,14 @@
     </div>
 
     <!-- Bundle Geoespacial e Módulos JavaScript Desacoplados -->
-    <script src="data/data_bundle.js?v=20261201_v2"></script>
-    <script src="js/config.js?v=20261201_v2"></script>
-    <script src="js/state.js?v=20261201_v2"></script>
-    <script src="js/map.js?v=20261201_v2"></script>
-    <script src="js/diagnostics.js?v=20261201_v2"></script>
-    <script src="js/search.js?v=20261201_v2"></script>
-    <script src="js/petition.js?v=20261201_v2"></script>
-    <script src="js/main.js?v=20261201_v2"></script>
+    <script src="data/data_bundle.js?v=20261201_protocolado"></script>
+    <script src="js/config.js?v=20261201_protocolado"></script>
+    <script src="js/state.js?v=20261201_protocolado"></script>
+    <script src="js/map.js?v=20261201_protocolado"></script>
+    <script src="js/diagnostics.js?v=20261201_protocolado"></script>
+    <script src="js/search.js?v=20261201_protocolado"></script>
+    <script src="js/petition.js?v=20261201_protocolado"></script>
+    <script src="js/main.js?v=20261201_protocolado"></script>
 </body>
 
 </html>

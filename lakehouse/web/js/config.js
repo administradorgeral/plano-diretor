@@ -13,22 +13,21 @@ window.AppConfig = {
     TILE_BASE_URL: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
     TILE_LABELS_URL: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
 
-    // Configuração 100% Real da Petição Pública — Versão 2 (Publicada em 01/12/2026)
+    // Configuração da Manifestação — Coleta Encerrada e Protocolo Realizado em 01/12/2026
     PETITION: {
         TITLE: 'Crescer exige responsabilidade!',
-        VERSION: 'v2',
+        CLOSED: true,
+        STATUS: 'PROTOCOLADO',
+        VERSION: 'protocolado',
         VERSION_DATE: '2026-12-01',
         VERSION_DATE_BR: '01/12/2026',
-        VERSION_LABEL: 'Versão 2 (01/12/2026)',
-        BASE_GOAL: 150,
-        GOAL_STEP: 100,
-        GOAL: 150,
-        STORAGE_KEY: 'srq_plano_diretor_peticao_v2_20261201',
-        // Contador legado da v1 desativado para que o contador da Versão 2 comece rigorosamente em zero
+        VERSION_LABEL: 'Protocolado em 01/12/2026 (Coleta Encerrada)',
+        V1_EXTRACT_COUNT: 93,
+        V1_EXTRACT_TIMESTAMP: '01/12/2026 às 22h21',
+        STORAGE_KEY: 'srq_plano_diretor_protocolado_20261201',
         ABACUS_GET_URL: null,
         ABACUS_HIT_URL: null,
-        // Webhook Serverless (Google Apps Script / Planilha do Google Sheets)
-        REMOTE_WEBHOOK_URL: 'https://script.google.com/macros/s/AKfycbxZKOzHVHUj2Alr_IXeMcHO4M8YN97Oh01630DbGhSVXaXXt5k2SUpHqYty1zDzZg8x/exec'
+        REMOTE_WEBHOOK_URL: null
     },
 
     ZONE_SPECS: {
